@@ -894,7 +894,7 @@ a:hover {
 }
 
 .data-table th, .data-table td {
-  padding: 0.85rem 1rem;
+  padding: 0.75rem 0.65rem;
   border-bottom: 1px solid var(--color-border);
   vertical-align: middle;
 }

@@ -917,12 +917,12 @@ function buildAirportAndReviewPages() {
             <table class="data-table">
               <thead>
                 <tr>
-                  <th style="min-width:180px;">节点与落地机房</th>
-                  <th style="white-space:nowrap;">晚高峰延迟</th>
-                  <th style="white-space:nowrap; text-align:center;">丢包率</th>
-                  <th style="white-space:nowrap;">峰值下行</th>
-                  <th style="white-space:nowrap;">YouTube 4K</th>
-                  <th style="white-space:nowrap;">推荐场景</th>
+                  <th style="width:26%;">节点与落地机房</th>
+                  <th style="width:14%; white-space:nowrap;">晚高峰延迟</th>
+                  <th style="width:10%; white-space:nowrap; text-align:center;">丢包率</th>
+                  <th style="width:15%; white-space:nowrap;">峰值下行</th>
+                  <th style="width:16%; white-space:nowrap;">YouTube 4K</th>
+                  <th style="width:19%;">推荐场景</th>
                 </tr>
               </thead>
               <tbody>
@@ -930,16 +930,16 @@ function buildAirportAndReviewPages() {
                   <tr>
                     <td>
                       <strong>${sn.region}</strong><br>
-                      <span style="font-size:0.78rem; color:var(--color-text-muted);">${sn.datacenter}</span>
+                      <span style="font-size:0.75rem; color:var(--color-text-muted);">${sn.datacenter}</span>
                     </td>
                     <td style="white-space:nowrap;">
                       <strong style="color:var(--color-primary);">${sn.ping}</strong><br>
-                      <span style="font-size:0.75rem; color:var(--color-text-muted);">抖动 ${sn.jitter}</span>
+                      <span style="font-size:0.72rem; color:var(--color-text-muted);">抖动 ${sn.jitter}</span>
                     </td>
                     <td style="white-space:nowrap; text-align:center;">${sn.lossRate}</td>
                     <td style="white-space:nowrap;"><strong>${sn.downloadSpeed}</strong></td>
                     <td style="white-space:nowrap;"><strong style="color:var(--color-success);">${sn.ytSpeed}</strong></td>
-                    <td style="white-space:nowrap;"><span style="font-size:0.8rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; border:1px solid var(--color-border);">${sn.scenario}</span></td>
+                    <td><span style="font-size:0.78rem; background:var(--color-surface-alt); padding:2px 6px; border-radius:4px; border:1px solid var(--color-border); display:inline-block; line-height:1.35;">${sn.scenario}</span></td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -1131,12 +1131,12 @@ function buildAirportAndReviewPages() {
             <table class="data-table">
               <thead>
                 <tr>
-                  <th style="min-width:180px;">节点与落地机房</th>
-                  <th style="white-space:nowrap;">晚高峰延迟</th>
-                  <th style="white-space:nowrap; text-align:center;">丢包率</th>
-                  <th style="white-space:nowrap;">峰值下行</th>
-                  <th style="white-space:nowrap;">YouTube 4K</th>
-                  <th style="white-space:nowrap;">推荐场景</th>
+                  <th style="width:26%;">节点与落地机房</th>
+                  <th style="width:14%; white-space:nowrap;">晚高峰延迟</th>
+                  <th style="width:10%; white-space:nowrap; text-align:center;">丢包率</th>
+                  <th style="width:15%; white-space:nowrap;">峰值下行</th>
+                  <th style="width:16%; white-space:nowrap;">YouTube 4K</th>
+                  <th style="width:19%;">推荐场景</th>
                 </tr>
               </thead>
               <tbody>
@@ -1144,16 +1144,16 @@ function buildAirportAndReviewPages() {
                   <tr>
                     <td>
                       <strong>${sn.region}</strong><br>
-                      <span style="font-size:0.78rem; color:var(--color-text-muted);">${sn.datacenter}</span>
+                      <span style="font-size:0.75rem; color:var(--color-text-muted);">${sn.datacenter}</span>
                     </td>
                     <td style="white-space:nowrap;">
                       <strong style="color:var(--color-primary);">${sn.ping}</strong><br>
-                      <span style="font-size:0.75rem; color:var(--color-text-muted);">抖动 ${sn.jitter}</span>
+                      <span style="font-size:0.72rem; color:var(--color-text-muted);">抖动 ${sn.jitter}</span>
                     </td>
                     <td style="white-space:nowrap; text-align:center;">${sn.lossRate}</td>
                     <td style="white-space:nowrap;"><strong>${sn.downloadSpeed}</strong></td>
                     <td style="white-space:nowrap;"><strong style="color:var(--color-success);">${sn.ytSpeed}</strong></td>
-                    <td style="white-space:nowrap;"><span style="font-size:0.8rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; border:1px solid var(--color-border);">${sn.scenario}</span></td>
+                    <td><span style="font-size:0.78rem; background:var(--color-surface-alt); padding:2px 6px; border-radius:4px; border:1px solid var(--color-border); display:inline-block; line-height:1.35;">${sn.scenario}</span></td>
                   </tr>
                 `).join('')}
               </tbody>
