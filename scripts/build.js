@@ -495,16 +495,16 @@ function buildRecommendPages() {
   const topics = [
     {
       slug: 'budget',
-      title: '性价比机场推荐2026 - 月付4.9元起便宜梯子与学生党低预算方案 - ClashHub',
-      h1: '2026 高性价比便宜机场推荐：月付¥4.9起学生党低预算科学上网指南',
+      title: '2026性价比梯子与便宜节点精选 - 月付4.9元起学生党实用方案 - ClashHub',
+      h1: '2026 性价比梯子与便宜节点精选：月付¥4.9起学生党低预算方案',
       badgeClass: 'topic-badge-budget',
       badgeText: '💰 极致性价比 · 低预算省钱专区',
       coreDimension: '每GB单价 · 计费周期灵活性 · 基础稳定度',
-      desc: '专为预算有限的学生党、科研查阅及轻度上网人群量身打造。汇集月付低至 ¥4.9 ~ ¥10 元的高性价比平价便宜机场，深度拆解每GB资费与套餐套路，拒绝天价溢价。',
+      desc: '专为预算有限的学生党、科研查阅及轻度日常用户量身打造。汇集月付低至 ¥4.9 ~ ¥10 元的平价实用梯子方案，深度拆解每GB资费与套餐套路，拒绝天价溢价。',
       matchFilter: ap => ap.startingPrice <= 15 || ap.plans[0].pricePerGB <= 0.08,
       detailAnalysis: `
         <h2>一、低预算选购核心原则：拒绝“一元跑路云”，认准按月试错</h2>
-        <p>很多新手为了省钱去买所谓的“一元年付机场”，结果两周不到就频繁断连跑路。平价机场的健康选购法则应当是：<strong>月付不超过 10 元、支持按月续费、拥有至少两条冗余中转入口</strong>。例如 <a href="../review/feiv.html">飞V</a> 起步仅需 ¥4.9/月即可拥有稳定备用网络，<a href="../review/breezenet.html">微风网络 Breezenet</a> ¥8/月即提供 200GB 高速内网专线流量，每 GB 仅合 4 分钱。</p>
+        <p>很多新手为了省钱去买所谓的“一元年付服务”，结果两周不到就频繁断连跑路。平价梯子的健康选购法则应当是：<strong>月付不超过 10 元、支持按月续费、拥有至少两条冗余中转入口</strong>。例如 <a href="../review/feiv.html">飞V</a> 起步仅需 ¥4.9/月即可拥有稳定备用网络，<a href="../review/breezenet.html">微风网络 Breezenet</a> ¥8/月即提供 200GB 高速内网专线流量，每 GB 仅合 4 分钱。</p>
         
         <h2>二、平价梯子三大预算梯队与选型矩阵</h2>
         <div class="callout callout-info" style="margin:1rem 0;">
@@ -516,8 +516,8 @@ function buildRecommendPages() {
     },
     {
       slug: 'premium',
-      title: '高端专线机场推荐2026 - 纯物理IEPL/IPLC跨境内网专线与游戏梯子 - ClashHub',
-      h1: '2026 高端IEPL/IPLC专线机场推荐：跨境外贸与低延迟电竞极速方案',
+      title: '2026高端IEPL/IPLC物理专线梯子精选 - 外贸办公与低延迟游戏节点 - ClashHub',
+      h1: '2026 高端IEPL/IPLC专线梯子精选：跨境外贸与低延迟电竞极速方案',
       badgeClass: 'topic-badge-premium',
       badgeText: '⚡ 物理专线 · 极低延迟生产力专区',
       coreDimension: '物理内网直通 · 晚高峰零丢包 · 15ms极低延迟',
@@ -530,12 +530,12 @@ function buildRecommendPages() {
     },
     {
       slug: 'beginner',
-      title: '新手机场推荐2026 - 零基础科学上网与客户端一键导入指南 - ClashHub',
-      h1: '2026 新手科学上网零门槛指南：一键导入与免复杂配置梯子推荐',
+      title: '2026小白新手翻墙入门手册 - 客户端一键导入免配置方案 - ClashHub',
+      h1: '2026 新手入门零门槛配置手册：开箱即用与一键导入客户端梯子',
       badgeClass: 'topic-badge-beginner',
       badgeText: '🔰 零基础无门槛 · 开箱即用上手专区',
       coreDimension: '一键导入订阅 · 中文保姆教程 · 人工工单响应',
-      desc: '针对首次接触代理客户端的新手小白。精选后台支持一键导入 Clash / Shadowrocket、具备完整中文图文教程与实时售后支持的友好型服务商，彻底告别繁琐代码配置。',
+      desc: '针对首次接触代理客户端的新手小白。精选后台支持一键导入 Clash / Shadowrocket、具备完整中文图文教程与实时售后支持的友好型服务商，彻底告别繁琐配置。',
       matchFilter: ap => ap.advantages.some(a => a.includes('导入') || a.includes('新手') || a.includes('自研')),
       detailAnalysis: `
         <h2>一、小白新手从零上手的“三步极速法则”</h2>
@@ -544,22 +544,22 @@ function buildRecommendPages() {
     },
     {
       slug: 'stable',
-      title: '稳定防断连梯子推荐2026 - 多入口热备与敏感期高可用机场 - ClashHub',
-      h1: '2026 稳定防断连梯子精选推荐：多线BGP热备与敏感期不失联保障方案',
+      title: '2026高可用稳定防断连梯子精选 - 多线BGP热备与敏感期不失联节点 - ClashHub',
+      h1: '2026 稳定防断连梯子精选：多线BGP热备与敏感期不失联保障方案',
       badgeClass: 'topic-badge-stable',
       badgeText: '🛡️ 高可用容灾 · 敏感期防断连专区',
       coreDimension: 'SLA 连通率保障 · 多地多线冗余 · 故障自动切换',
-      desc: '聚焦链路冗余度与抗封锁能力。甄选配备多入口 BGP 热备调度、智能故障切换的高可用机场，在特殊敏感时期依旧坚挺可用，满足跨国业务不中断需求。',
+      desc: '聚焦链路冗余度与抗封锁能力。甄选配备多入口 BGP 热备调度、智能故障切换的高可用节点，在特殊敏感时期依旧坚挺可用，满足跨国业务不中断需求。',
       matchFilter: ap => parseInt(ap.stabilityScore) >= 94,
       detailAnalysis: `
         <h2>一、如何做到敏感时期持续稳定防断连？</h2>
-        <p>高可用机场不依赖单一公网出口，而是通过广州、深圳、上海、北京等多地优质 BGP 入口互备，并在后端部署了动态健康检查与流量倒换机制。一旦某条专线因突发维护受到影响，核心路由系统在毫秒级便将节点请求平滑切换到备用隧道。</p>
+        <p>高可用服务不依赖单一公网出口，而是通过广州、深圳、上海、北京等多地优质 BGP 入口互备，并在后端部署了动态健康检查与流量倒换机制。一旦某条专线因突发维护受到影响，核心路由系统在毫秒级便将节点请求平滑切换到备用隧道。</p>
       `
     },
     {
       slug: 'ai',
-      title: 'ChatGPT专用机场推荐2026 - Claude 3.5与OpenAI原生住宅IP梯子 - ClashHub',
-      h1: '2026 ChatGPT与Claude原生家宽专线推荐：彻底告别Access Denied与封控',
+      title: '2026ChatGPT与Claude专用梯子精选 - 原生住宅IP与免验证节点 - ClashHub',
+      h1: '2026 ChatGPT与Claude原生家宽专线：彻底告别Access Denied与封控',
       badgeClass: 'topic-badge-ai',
       badgeText: '🤖 AI大模型专线 · 纯净原生住宅IP',
       coreDimension: '原生住宅IP · 双ISP纯净出口 · 免Cloudflare验证码',
@@ -567,13 +567,13 @@ function buildRecommendPages() {
       matchFilter: ap => ap.aiSupport.some(ai => ai.includes('原生') || ai.includes('免验证') || ai.includes('纯净')),
       detailAnalysis: `
         <h2>一、为什么机房普通节点无法顺畅使用 ChatGPT？</h2>
-        <p>OpenAI、Anthropic 等头部 AI 服务商对 IDC 商业机房 IP 设有极其严苛的风控策略。本专题精选的机场专门采购了海外当地住宅宽带（Residential IP）或小众高质量原生 IP 作为解锁落地，彻底扫除 IP 污染导致的拒绝访问和误封风险。</p>
+        <p>OpenAI、Anthropic 等头部 AI 服务商对 IDC 商业机房 IP 设有极其严苛的风控策略。本专题精选的服务专门采购了海外当地住宅宽带（Residential IP）或小众高质量原生 IP 作为解锁落地，彻底扫除 IP 污染导致的拒绝访问和误封风险。</p>
       `
     },
     {
       slug: 'streaming',
-      title: '流媒体机场推荐2026 - 4K/8K超清解锁Netflix与YouTube Premium - ClashHub',
-      h1: '2026 4K/8K超清流媒体梯子精选：Netflix全球片库与Disney+秒开指南',
+      title: '2026超清流媒体梯子精选 - 4K/8K解锁Netflix全球片库与Disney+ - ClashHub',
+      h1: '2026 4K/8K超清流媒体梯子精选：Netflix全球片库与Disney+秒开评测',
       badgeClass: 'topic-badge-streaming',
       badgeText: '🎬 4K/8K影音解锁 · 奈飞追剧首选专区',
       coreDimension: '原生解锁全片库 · 晚高峰千兆带宽 · 4K秒开不转圈',
@@ -594,7 +594,7 @@ function buildRecommendPages() {
       <div class="container article-container" style="padding-top:2rem;">
         <nav class="breadcrumbs">
           <a href="../index.html">首页</a> &gt; 
-          <a href="./budget.html">专题推荐</a> &gt; 
+          <a href="./budget.html">专题精选</a> &gt; 
           <span>${t.badgeText.split(' · ')[0]}</span>
         </nav>
         
@@ -649,7 +649,7 @@ function buildRecommendPages() {
               </div>
             </div>
             <div class="faq-item">
-              <button class="faq-question"><span>这些机场推荐支持哪些客户端？</span><span class="faq-arrow">▼</span></button>
+              <button class="faq-question"><span>这些精选梯子方案支持哪些客户端？</span><span class="faq-arrow">▼</span></button>
               <div class="faq-answer" style="display:none;">
                 本次收录的 14 个品牌均支持通用订阅协议，完美适配 Clash Verge Rev、v2rayN、Shadowrocket (小火箭)、Surfboard、Loon、Surge 等主流开源或商业客户端。
               </div>

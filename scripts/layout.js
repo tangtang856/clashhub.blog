@@ -91,7 +91,7 @@ ${JSON.stringify(defaultSchema, null, 2)}
         
         <nav class="nav-desktop">
           <a href="${relPrefix}index.html" class="nav-link ${activeNav === 'home' ? 'active' : ''}">首页</a>
-          <a href="${relPrefix}recommend/budget.html" class="nav-link ${activeNav === 'recommend' ? 'active' : ''}">机场推荐</a>
+          <a href="${relPrefix}recommend/budget.html" class="nav-link ${activeNav === 'recommend' ? 'active' : ''}">专题精选</a>
           <a href="${relPrefix}ranking/overall.html" class="nav-link ${activeNav === 'ranking' ? 'active' : ''}">节点排行</a>
           <a href="${relPrefix}compare/index.html" class="nav-link ${activeNav === 'compare' ? 'active' : ''}">在线对比</a>
           <a href="${relPrefix}guides/index.html" class="nav-link ${activeNav === 'guides' ? 'active' : ''}">配置教程</a>
@@ -178,7 +178,7 @@ ${JSON.stringify(defaultSchema, null, 2)}
     <!-- 移动端抽屉菜单 -->
     <div class="mobile-menu">
       <a href="${relPrefix}index.html" class="mobile-nav-link">网站首页</a>
-      <a href="${relPrefix}recommend/budget.html" class="mobile-nav-link">机场推荐专题</a>
+      <a href="${relPrefix}recommend/budget.html" class="mobile-nav-link">专题精选方案</a>
       <a href="${relPrefix}ranking/overall.html" class="mobile-nav-link">综合排行榜</a>
       <a href="${relPrefix}compare/index.html" class="mobile-nav-link">机场在线横向对比</a>
       <a href="${relPrefix}guides/index.html" class="mobile-nav-link">客户端配置教程大全 (30篇)</a>
