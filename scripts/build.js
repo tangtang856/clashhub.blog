@@ -867,6 +867,11 @@ function buildAirportAndReviewPages() {
             <strong>一句话概括：</strong>${ap.description}
           </div>
 
+          <h2>品牌背景与运营定位</h2>
+          <div style="line-height:1.8; font-size:1.02rem; margin-bottom:1.5rem;">
+            ${ap.brandStory || ap.description}
+          </div>
+
           <h2>官方套餐资费与流量规格明细</h2>
           <p>以下为 ${ap.name} 官方最新套餐价格表与流量配额，包含起步门槛、折合每GB单价、峰值带宽限制与允许设备并发数：</p>
           <div class="table-wrapper">
@@ -895,6 +900,7 @@ function buildAirportAndReviewPages() {
               </tbody>
             </table>
           </div>
+          ${ap.planStrategy ? `<div class="callout callout-info" style="margin-top:1rem;"><strong>套餐选购策略：</strong>${ap.planStrategy}</div>` : ''}
 
           <h2>节点线路与晚高峰测速实测数据</h2>
           <p>ClashHub 评测实验室在晚高峰（20:00 - 23:30）针对 ${ap.name} 的核心落地节点进行了连续多轮吞吐带宽、延迟稳定性及 4K 流媒体速率实测，以下为实测参数记录：</p>
@@ -928,9 +934,10 @@ function buildAirportAndReviewPages() {
               </tbody>
             </table>
           </div>
+          ${ap.speedAnalysis ? `<div style="margin-top:1rem; padding:1.2rem; background:rgba(37,99,235,0.04); border-left:4px solid var(--color-primary); border-radius:var(--radius-sm);"><p style="margin:0; line-height:1.8;"><strong>测速数据解读与稳定性分析：</strong>${ap.speedAnalysis}</p></div>` : `
           <p style="font-size:0.85rem; color:var(--color-text-muted); margin-top:0.5rem;">
             * 注：实测环境为中国电信/联通 1000M 宽带环境，客户端采用 Clash Verge Rev 内核；网络表现因本地运营商路由及不同时段可能存在合理浮动。
-          </p>
+          </p>`}
 
           <h2>技术架构与服务支持</h2>
           <ul class="card-meta-list" style="background:var(--color-surface); padding:1.25rem; border:1px solid var(--color-border); border-radius:var(--radius-md);">
@@ -941,6 +948,8 @@ function buildAirportAndReviewPages() {
             <li class="card-meta-item"><span class="meta-label">AI解锁：</span><span>${ap.aiSupport.join('；')}</span></li>
             <li class="card-meta-item"><span class="meta-label">流媒体：</span><span>${ap.streamingSupport.join('；')}</span></li>
           </ul>
+          ${ap.techArchitecture ? `<div style="margin-top:1rem; padding:1.2rem; background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-md);"><p style="margin:0; line-height:1.8;"><strong>技术拓扑深度解析：</strong>${ap.techArchitecture}</p></div>` : ''}
+          ${ap.aiStreamingDetails ? `<div style="margin-top:1rem; padding:1.2rem; background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-md);"><p style="margin:0; line-height:1.8;"><strong>AI 与流媒体实测解锁能力：</strong>${ap.aiStreamingDetails}</p></div>` : ''}
 
           <div class="pros-cons-grid">
             <div class="pros-box">
@@ -961,6 +970,19 @@ function buildAirportAndReviewPages() {
                 ${ap.disadvantages.map(dis => `<li>! ${dis}</li>`).join('')}
               </ul>
             </div>
+          </div>
+
+          <h2>${ap.name} 常见问题解答 (FAQ)</h2>
+          <div class="faq-list">
+            ${(ap.brandFaqs && ap.brandFaqs.length > 0 ? ap.brandFaqs : [
+              { q: `${ap.name} 的节点连接稳定吗？`, a: `根据实测，其连通率达到 ${ap.stabilityScore}，晚高峰丢包率极低，可稳定胜任日常超清观影与跨国办公。` },
+              { q: `如何快速导入 ${ap.name} 订阅？`, a: `在官网后台点击「一键导入」，或复制专属订阅链接后粘贴至 Clash / Shadowrocket 客户端中点击刷新即可。` }
+            ]).map(f => `
+              <div class="faq-item">
+                <button class="faq-question"><span>${f.q}</span><span class="faq-arrow">▼</span></button>
+                <div class="faq-answer" style="display:none;">${f.a}</div>
+              </div>
+            `).join('')}
           </div>
 
           <!-- 上一家 / 下一家 机场档案翻页跳转 -->
@@ -1048,8 +1070,10 @@ function buildAirportAndReviewPages() {
             <strong>4. 一句话结论：</strong>${ap.tagline}。在本次实测周期内，该机场展现了扎实的链路质量，${ap.lineType.includes('专线') ? '晚高峰无惧网络波动，延迟极其优越。' : '起步门槛极度亲民，能很好地满足高性价比科学上网需求。'}
           </div>
 
-          <h2>5. 机场基本介绍</h2>
-          <p>${ap.description}</p>
+          <h2>5. 机场基本介绍与品牌定位</h2>
+          <div style="line-height:1.8; font-size:1.02rem; margin-bottom:1rem;">
+            ${ap.brandStory || ap.description}
+          </div>
           <div style="margin:1rem 0;">
             <a href="${ap.affiliateUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary" style="font-weight:700;">
               直达 ${ap.name} 官方网站 ↗
@@ -1083,10 +1107,12 @@ function buildAirportAndReviewPages() {
             </table>
           </div>
           ${ap.coupon ? `<div class="callout callout-info"><strong>优惠福利：</strong>在结算时输入专属优惠码 <code>${ap.coupon}</code> 即可享受专属折扣！</div>` : ''}
+          ${ap.planStrategy ? `<div class="callout callout-info" style="margin-top:1rem;"><strong>套餐资费与选购策略建议：</strong>${ap.planStrategy}</div>` : ''}
 
           <h2>7. 节点与线路资料深入解析</h2>
           <p><strong>核心架构：</strong>${ap.lineType}。</p>
           <p><strong>覆盖国家与落地机房：</strong>包含 ${ap.regions.join('、')} 等关键区域。主力机房配备高可用 BGP 优质入口，提供电信、联通、移动三网智能路由分流支持。</p>
+          ${ap.techArchitecture ? `<div style="margin-top:1rem; padding:1.2rem; background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-md);"><p style="margin:0; line-height:1.8; color:var(--color-text);"><strong>底层传输与拓扑深度剖析：</strong>${ap.techArchitecture}</p></div>` : ''}
 
           <h2>8. 2026 晚高峰全节点测速实测数据报告</h2>
           <p>评测团队在晚高峰黄金时段（20:00 - 23:30）针对 ${ap.name} 主流地区节点进行了大流量打流压测与丢包率监测，各项实测指标如下：</p>
@@ -1120,9 +1146,10 @@ function buildAirportAndReviewPages() {
               </tbody>
             </table>
           </div>
+          ${ap.speedAnalysis ? `<div style="margin-top:1rem; padding:1.2rem; background:rgba(37,99,235,0.04); border-left:4px solid var(--color-primary); border-radius:var(--radius-sm);"><p style="margin:0; line-height:1.8;"><strong>实测数据深度剖析：</strong>${ap.speedAnalysis}</p></div>` : `
           <p style="font-size:0.85rem; color:var(--color-text-muted); margin-top:0.5rem;">
             * 测速总结：${ap.name} 在晚高峰多轮打流测试中表现优异，主干链路丢包率极低，可稳定支撑 4K/8K 视频播放与高码率实时交互。
-          </p>
+          </p>`}
 
           <h2>9. 客户端支持与兼容性测试</h2>
           <p>经实际导入测试，该机场兼容全平台通用客户端：</p>
@@ -1139,6 +1166,7 @@ function buildAirportAndReviewPages() {
             • <strong>AI工具支持：</strong>${ap.aiSupport.join('；')}<br>
             • <strong>流媒体平台：</strong>${ap.streamingSupport.join('；')}
           </div>
+          ${ap.aiStreamingDetails ? `<div style="margin-top:1rem; padding:1.2rem; background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-md);"><p style="margin:0; line-height:1.8;"><strong>解锁能力深度测评：</strong>${ap.aiStreamingDetails}</p></div>` : ''}
 
           <h2>11. 核心优势与短板对照</h2>
           <div class="pros-cons-grid">
@@ -1175,18 +1203,15 @@ function buildAirportAndReviewPages() {
 
           <h2>15. 常见问题 FAQ</h2>
           <div class="faq-list">
-            <div class="faq-item">
-              <button class="faq-question"><span>${ap.name} 的节点连接稳定吗？</span><span class="faq-arrow">▼</span></button>
-              <div class="faq-answer" style="display:none;">
-                根据实测，其连通率达到 ${ap.stabilityScore}，晚高峰丢包率极低，可稳定胜任日常超清观影与跨国办公。
+            ${(ap.brandFaqs && ap.brandFaqs.length > 0 ? ap.brandFaqs : [
+              { q: `${ap.name} 的节点连接稳定吗？`, a: `根据实测，其连通率达到 ${ap.stabilityScore}，晚高峰丢包率极低，可稳定胜任日常超清观影与跨国办公。` },
+              { q: `如何快速导入 ${ap.name} 订阅？`, a: `在官网后台点击「一键导入」，或复制专属订阅链接后粘贴至 Clash / Shadowrocket 客户端中点击刷新即可。` }
+            ]).map(f => `
+              <div class="faq-item">
+                <button class="faq-question"><span>${f.q}</span><span class="faq-arrow">▼</span></button>
+                <div class="faq-answer" style="display:none;">${f.a}</div>
               </div>
-            </div>
-            <div class="faq-item">
-              <button class="faq-question"><span>如何快速导入 ${ap.name} 订阅？</span><span class="faq-arrow">▼</span></button>
-              <div class="faq-answer" style="display:none;">
-                在官网后台点击「一键导入」，或复制专属订阅链接后粘贴至 Clash / Shadowrocket 客户端中点击刷新即可。
-              </div>
-            </div>
+            `).join('')}
           </div>
 
           <h2>16. 相关竞品机场横向比较</h2>
