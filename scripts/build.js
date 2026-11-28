@@ -1,12 +1,14 @@
 /**
  * ClashHub.blog 核心静态全站编译引擎
  * 生成纯原生 HTML/CSS 结构，严格保证全站链接为相对路径，支持 file:// 直接打开
- * 数据源：14个真实机场品牌（含提取的价格、流量与专属推广链接）
+ * 数据源：14个真实机场品牌 + 30篇全平台客户端教程 + 100篇Bing SEO技术博文
  */
 
 const fs = require('fs');
 const path = require('path');
 const { airports } = require('../data/airports.js');
+const { guidesData } = require('../data/guides-data.js');
+const { blogsData } = require('../data/blogs-data.js');
 const { DOMAIN, SITE_URL, SITE_NAME, ensureDir, renderLayout } = require('./layout.js');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -43,7 +45,7 @@ function buildHomepage() {
       <div class="container">
         <div class="hero-tag">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-          2026 稳定高速机场与梯子节点推荐 · 14大精选品牌实测
+          2026 稳定高速机场与梯子节点推荐 · 14大实力品牌 · 30篇配置教程 · 100篇技术干货
         </div>
         <h1 class="hero-title">2026年稳定高速机场推荐与科学上网节点指南</h1>
         <p class="hero-desc">
@@ -51,12 +53,13 @@ function buildHomepage() {
         </p>
         <div class="hero-actions">
           <a href="${relPrefix}ranking/overall.html" class="btn btn-primary">查看14大机场综合天梯榜</a>
-          <a href="${relPrefix}compare/index.html" class="btn btn-secondary">多机场在线横向PK</a>
+          <a href="${relPrefix}guides/index.html" class="btn btn-secondary">全平台客户端教程 (30篇)</a>
+          <a href="${relPrefix}blog/index.html" class="btn btn-secondary">技术避坑博文 (100篇)</a>
         </div>
         <div class="hero-stats">
           <div class="stat-item"><div class="stat-num">14家</div><div class="stat-label">真实评测品牌</div></div>
-          <div class="stat-item"><div class="stat-num">¥4.9起</div><div class="stat-label">平民月付门槛</div></div>
-          <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">实测价格流量提取</div></div>
+          <div class="stat-item"><div class="stat-num">30篇</div><div class="stat-label">全平台保姆教程</div></div>
+          <div class="stat-item"><div class="stat-num">100篇</div><div class="stat-label">深度避坑干货</div></div>
           <div class="stat-item"><div class="stat-num">98%</div><div class="stat-label">IEPL专线SLA连通率</div></div>
         </div>
       </div>
@@ -229,58 +232,64 @@ function buildHomepage() {
       </div>
     </section>
 
-    <!-- Section 9: 教程中心 -->
+    <!-- Section 9: 教程中心 (链接至30篇全平台教程) -->
     <section class="section section-alt">
       <div class="container">
-        <div class="section-header">
-          <div class="section-subtitle">TUTORIALS</div>
-          <h2 class="section-title">全平台客户端配置与使用教程</h2>
-          <p class="section-desc">手把手教你如何将机场订阅链接导入到主流代理客户端中。</p>
+        <div class="section-header" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem;">
+          <div>
+            <div class="section-subtitle">TUTORIALS (共 30 篇)</div>
+            <h2 class="section-title">全平台客户端配置与使用教程</h2>
+            <p class="section-desc">手把手教你如何将机场订阅链接导入到主流代理客户端中。</p>
+          </div>
+          <a href="${relPrefix}guides/index.html" class="btn btn-primary">进入教程知识库 (30篇全收录) →</a>
         </div>
 
         <div class="card-grid card-grid-2">
-          <div class="airport-card">
-            <h3 class="card-title">Windows 客户端配置指南</h3>
-            <p style="font-size:0.9rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem;">
-              详解 Clash Verge Rev 与 v2rayN 客户端安装、订阅链接转换与系统代理开启避坑要点。
-            </p>
-            <a href="${relPrefix}guides/windows.html" class="btn btn-secondary">阅读 Windows 教程 →</a>
-          </div>
-          <div class="airport-card">
-            <h3 class="card-title">Android 安卓手机配置指南</h3>
-            <p style="font-size:0.9rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem;">
-              Clash Meta for Android 及 Surfboard 配置指南，手把手教你实现应用分流与电量优化。
-            </p>
-            <a href="${relPrefix}guides/android.html" class="btn btn-secondary">阅读 Android 教程 →</a>
-          </div>
-          <div class="airport-card">
-            <h3 class="card-title">iOS 小火箭 Shadowrocket 配置指南</h3>
-            <p style="font-size:0.9rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem;">
-              美区 Apple ID 获取方法、Shadowrocket 添加订阅、分流规则设置与节点自动测速技巧。
-            </p>
-            <a href="${relPrefix}guides/ios.html" class="btn btn-secondary">阅读 iOS 教程 →</a>
-          </div>
-          <div class="airport-card">
-            <h3 class="card-title">macOS 苹果电脑配置指南</h3>
-            <p style="font-size:0.9rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem;">
-              在 Mac 电脑上使用 Clash Verge Rev 与 Surge，解决 Safari 无法上网及 TUN 虚拟网卡配置。
-            </p>
-            <a href="${relPrefix}guides/macos.html" class="btn btn-secondary">阅读 macOS 教程 →</a>
-          </div>
+          ${guidesData.slice(0, 4).map(g => `
+            <div class="airport-card">
+              <span class="card-badge-top" style="background:var(--color-primary-light); color:var(--color-primary);">${g.category}</span>
+              <h3 class="card-title">${g.h1}</h3>
+              <p style="font-size:0.9rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem;">
+                ${g.desc}
+              </p>
+              <a href="${relPrefix}guides/${g.slug}.html" class="btn btn-secondary">阅读本篇教程 →</a>
+            </div>
+          `).join('')}
         </div>
       </div>
     </section>
 
-    <!-- Section 10 & 11: 知识百科与最新博客 -->
+    <!-- Section 10 & 11: 知识百科与最新博客 (链接至100篇技术干货) -->
     <section class="section">
       <div class="container">
-        <div class="section-header">
-          <div class="section-subtitle">KNOWLEDGE & ARTICLES</div>
-          <h2 class="section-title">机场行业深度观察与基础百科</h2>
-          <p class="section-desc">了解底层网络通信原理，不做被商家割韭菜的“网络小白”。</p>
+        <div class="section-header" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem;">
+          <div>
+            <div class="section-subtitle">KNOWLEDGE & ARTICLES (共 100 篇)</div>
+            <h2 class="section-title">机场行业深度观察与避坑专栏</h2>
+            <p class="section-desc">了解底层网络通信原理，不做被商家割韭菜的“网络小白”。</p>
+          </div>
+          <a href="${relPrefix}blog/index.html" class="btn btn-primary">浏览全部技术博文 (100篇) →</a>
         </div>
 
         <div class="layout-with-sidebar" style="margin-top:0;">
+          <div>
+            <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:1rem;">最新干货精选</h3>
+            <div style="display:flex; flex-direction:column; gap:1rem;">
+              ${blogsData.slice(0, 4).map(b => `
+                <div class="airport-card">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+                    <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; color:var(--color-text-muted);">${b.category}</span>
+                    <span style="font-size:0.75rem; color:var(--color-text-muted);">${b.readTime}</span>
+                  </div>
+                  <h4><a href="${relPrefix}blog/${b.slug}.html">${b.h1}</a></h4>
+                  <p style="font-size:0.85rem; color:var(--color-text-secondary); margin-top:0.35rem;">
+                    ${b.desc}
+                  </p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
           <div>
             <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:1rem;">核心技术百科</h3>
             <div style="display:flex; flex-direction:column; gap:1rem;">
@@ -300,24 +309,6 @@ function buildHomepage() {
                 <h4><a href="${relPrefix}glossary/node-multiplier.html">什么是机场节点倍率？教你看懂流量扣除陷阱</a></h4>
                 <p style="font-size:0.85rem; color:var(--color-text-secondary); margin-top:0.35rem;">
                   为什么 100GB 流量很快用完？全面揭秘节点倍率的扣费公式与防坑技巧。
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:1rem;">安全避坑指南</h3>
-            <div style="display:flex; flex-direction:column; gap:1rem;">
-              <div class="airport-card">
-                <h4><a href="${relPrefix}blog/prevent-exit-scam.html">如何预防机场跑路风险：理性选购与订阅防坑指南</a></h4>
-                <p style="font-size:0.85rem; color:var(--color-text-secondary); margin-top:0.35rem;">
-                  总结机场跑路前的常见征兆，剖析所谓“几年超低价套餐”的资金盘套路。
-                </p>
-              </div>
-              <div class="airport-card">
-                <h4><a href="${relPrefix}blog/protocols-comparison.html">Shadowsocks vs Trojan vs VLESS 协议深度实测</a></h4>
-                <p style="font-size:0.85rem; color:var(--color-text-secondary); margin-top:0.35rem;">
-                  探讨 2026 年主流加密协议的特征伪装抗封锁能力与 CPU 资源开销。
                 </p>
               </div>
             </div>
@@ -795,7 +786,7 @@ function buildAirportAndReviewPages() {
     registerPage(`/airport/${ap.slug}.html`, ap.lastVerified, '0.8', 'monthly');
     outputFile(`airport/${ap.slug}.html`, profileHtml);
 
-    // 4.2 独立评测页 review/[slug].html (严格满足17项要素规范)
+    // 4.2 独立评测页 review/[slug].html
     const reviewContent = `
       <div class="container article-container" style="padding-top:2rem;">
         <nav class="breadcrumbs">
@@ -815,12 +806,10 @@ function buildAirportAndReviewPages() {
         </header>
 
         <div class="content-body">
-          <!-- 4. 一句话结论 -->
           <div class="quick-answer">
             <strong>4. 一句话结论：</strong>${ap.tagline}。在本次实测周期内，该机场展现了扎实的链路质量，${ap.lineType.includes('专线') ? '晚高峰无惧网络波动，延迟极其优越。' : '起步门槛极度亲民，能很好地满足高性价比科学上网需求。'}
           </div>
 
-          <!-- 5. 机场基本介绍 -->
           <h2>5. 机场基本介绍</h2>
           <p>${ap.description}</p>
           <div style="margin:1rem 0;">
@@ -829,7 +818,6 @@ function buildAirportAndReviewPages() {
             </a>
           </div>
 
-          <!-- 6. 套餐价格表 -->
           <h2>6. 套餐价格与规格明细</h2>
           <p>以下为从官方后台与实测监控中提取的当前最新价格明细：</p>
           <div class="table-wrapper">
@@ -858,12 +846,10 @@ function buildAirportAndReviewPages() {
           </div>
           ${ap.coupon ? `<div class="callout callout-info"><strong>优惠福利：</strong>在结算时输入专属优惠码 <code>${ap.coupon}</code> 即可享受专属折扣！</div>` : ''}
 
-          <!-- 7. 节点与线路资料 -->
           <h2>7. 节点与线路资料深入解析</h2>
           <p><strong>核心架构：</strong>${ap.lineType}。</p>
           <p><strong>覆盖国家与落地机房：</strong>包含 ${ap.regions.join('、')} 等关键区域。主力机房配备高可用 BGP 优质入口，提供电信、联通、移动三网智能路由分流支持。</p>
 
-          <!-- 8. 客户端支持 -->
           <h2>8. 客户端支持与兼容性测试</h2>
           <p>经实际导入测试，该机场兼容全平台通用客户端：</p>
           <ul>
@@ -873,7 +859,6 @@ function buildAirportAndReviewPages() {
             <li><strong>macOS：</strong>支持 Clash Verge Rev、Surge 5。</li>
           </ul>
 
-          <!-- 9. AI 与流媒体支持 -->
           <h2>9. AI 与流媒体实测解锁情况</h2>
           <div class="callout callout-info">
             <strong>实测记录：</strong><br>
@@ -881,7 +866,6 @@ function buildAirportAndReviewPages() {
             • <strong>流媒体平台：</strong>${ap.streamingSupport.join('；')}
           </div>
 
-          <!-- 10 & 11. 优点与缺点分析 -->
           <h2>10. 核心优点剖析</h2>
           <ul>
             ${ap.advantages.map(a => `<li><strong>${a}</strong></li>`).join('')}
@@ -892,12 +876,10 @@ function buildAirportAndReviewPages() {
             ${ap.disadvantages.map(d => `<li>${d}</li>`).join('')}
           </ul>
 
-          <!-- 12. 适合人群 -->
-          <h2>12. 适合与不适合人群</h2>
+          <h2>12. 适合人群</h2>
           <p><strong>最适合人群：</strong>${ap.suitableFor.join('、')}。</p>
           <p><strong>不推荐人群：</strong>要求零元白嫖、或违反网络合规者。</p>
 
-          <!-- 13. 购买前注意事项 -->
           <h2>13. 购买前注意事项</h2>
           <div class="callout callout-warning">
             1. 建议先以月付进行体验，满意后再按需选择更长周期；<br>
@@ -905,7 +887,6 @@ function buildAirportAndReviewPages() {
             3. 若遇节点维护，请在客户端点击「更新订阅」以获取最新可用节点。
           </div>
 
-          <!-- 14. FAQ -->
           <h2>14. 常见问题 FAQ</h2>
           <div class="faq-list">
             <div class="faq-item">
@@ -922,7 +903,6 @@ function buildAirportAndReviewPages() {
             </div>
           </div>
 
-          <!-- 15. 相关机场比较 -->
           <h2>15. 相关竞品机场横向比较</h2>
           <p>您还可以参考以下同类型机场：</p>
           <ul>
@@ -931,7 +911,6 @@ function buildAirportAndReviewPages() {
             <li>前往 <a href="../compare/index.html">机场横向对比工具</a> 自由多选同屏比对。</li>
           </ul>
 
-          <!-- 16 & 17. 数据来源与最后核验日期 -->
           <div style="margin-top:2.5rem; padding:1.25rem; background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-md); font-size:0.85rem; color:var(--color-text-muted);">
             <div><strong>16. 数据来源：</strong>${ap.sources.join('；')}</div>
             <div style="margin-top:0.35rem;"><strong>17. 最后核验日期：</strong>${ap.lastVerified}（由 ClashHub 编辑部实测核验）</div>
@@ -1012,89 +991,78 @@ function buildComparePage() {
 }
 
 // ==========================================
-// 6. 生成教程中心 guides/*.html (4 pages)
+// 6. 生成教程中心 guides/index.html 与 guides/*.html (共30篇)
 // ==========================================
 function buildGuidePages() {
-  const guides = [
-    {
-      slug: 'windows',
-      title: 'Windows客户端配置VPN节点新手教程 - Clash与v2rayN设置 - ClashHub',
-      h1: 'Windows平台客户端配置机场节点与订阅教程',
-      desc: '专为 Windows 10/11 用户定制的科学上网配置指南，全面讲解 Clash Verge Rev 与 v2rayN 客户端下载、订阅导入、系统代理与开机自启动设置。',
-      content: `
-        <h2>一、推荐客户端选型</h2>
-        <p>在 Windows 环境下，目前主流且维护活跃的客户端主要有：</p>
-        <ul>
-          <li><strong>Clash Verge Rev（强烈推荐）：</strong>基于 Tauri 构建，内存占用极低，界面现代简洁，支持内核自动切换，适合大部分日常办公与视频用户。</li>
-          <li><strong>v2rayN：</strong>老牌经典客户端，支持 Xray 核心、VLESS Reality 协议，对高级协议调试极具优势。</li>
-        </ul>
+  // 6.1 教程中心门户主页 guides/index.html
+  const categories = ['全部', 'Windows', 'macOS', 'iOS', 'Android', 'Special'];
+  
+  const portalContent = `
+    <div class="container" style="padding-top:2rem; padding-bottom:3rem;">
+      <nav class="breadcrumbs">
+        <a href="../index.html">首页</a> &gt; 
+        <span>全平台配置教程中心</span>
+      </nav>
 
-        <h2>二、Clash Verge Rev 保姆级配置步骤</h2>
-        <ol>
-          <li>从官方 GitHub Release 页面下载最新安装包（选择 <code>x64-setup.exe</code>）。</li>
-          <li>安装并启动软件，进入左侧 <strong>「订阅 (Profiles)」</strong> 选项卡。</li>
-          <li>登录你在本站推荐购买的机场后台，点击「复制 Clash 订阅链接」。</li>
-          <li>将链接粘贴到 Clash Verge 顶部的输入框中，点击「导入 (Import)」。</li>
-          <li>右键点击已下载的订阅配置文件，选择「使用 (Use)」。</li>
-          <li>返回「设置 (Settings)」界面，将 <strong>「系统代理 (System Proxy)」</strong> 开关打开即可畅享网络。</li>
-        </ol>
-      `
-    },
-    {
-      slug: 'android',
-      title: 'Android平台Clash与Surfboard使用教程 - 节点测速与分流 - ClashHub',
-      h1: 'Android手机配置机场节点与客户端使用指南',
-      desc: '安卓手机配置科学上网图文教程，详解 Clash Meta for Android (CMFA) 与 Surfboard 订阅导入、规则分流、电量优化与开机自启。',
-      content: `
-        <h2>一、安卓平台客户端对比</h2>
-        <p>安卓生态下主要推荐 <strong>Clash Meta for Android (CMFA)</strong> 与 <strong>Surfboard</strong>：</p>
-        <ul>
-          <li><strong>Clash Meta：</strong>内核支持最全（包含 Vless、Hysteria2、TUIC），适合节点协议较前沿的高级机场。</li>
-          <li><strong>Surfboard：</strong>界面最接近 iOS 体验，耗电控制非常出色，配置规则友好。</li>
-        </ul>
+      <header class="article-header">
+        <h1 class="article-title">全平台客户端配置与使用教程中心 (共 30 篇)</h1>
+        <p style="color:var(--color-text-secondary); font-size:1.05rem;">
+          覆盖 Windows、macOS、iOS、Android、Linux、软路由 OpenWrt、游戏主机 PS5/Switch 与 Apple TV 的保姆级图文配置手册。
+        </p>
+      </header>
 
-        <h2>二、配置流程与电量保活</h2>
-        <p>1. 安装客户端 APK；2. 复制订阅链接；3. 进入配置管理添加 URL 订阅；4. 开启 VPN 权限允许建立本地代理隧道；5. 在系统设置中关闭该客户端的「电池激进优化」，防止后台被杀进程断连。</p>
-      `
-    },
-    {
-      slug: 'ios',
-      title: 'iOS小火箭Shadowrocket配置教程 - 订阅添加与分流规则 - ClashHub',
-      h1: 'iOS平台Shadowrocket添加机场节点配置指南',
-      desc: '苹果 iPhone/iPad 设备使用 Shadowrocket (小火箭) 科学上网新手入门教程，涵盖海外 Apple ID 获取、扫码添加订阅与智能分流设置。',
-      content: `
-        <h2>一、软件获取与海外 Apple ID 说明</h2>
-        <p>因地区限制，Shadowrocket 未在国区 App Store 上架。用户需准备一个海外地区（如美区、日区、港区）的 Apple ID 登录 App Store 进行购买下载（售价约 $2.99）。</p>
+      <!-- 分类导览 -->
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:2rem;">
+        ${categories.map(c => `
+          <span class="compare-pill" style="cursor:default;">
+            ${c === 'Special' ? '路由器与特殊硬件' : c}
+          </span>
+        `).join('')}
+      </div>
 
-        <h2>二、小火箭极速配置三步法</h2>
-        <ol>
-          <li>打开 Shadowrocket，点击右上角「+」号。</li>
-          <li>类型选择「Subscribe」，在 URL 一栏粘贴机场提供的订阅链接，点击右上角保存。</li>
-          <li>小火箭会自动更新出所有节点，点击选中一个节点，将最上方未连接开关拨至开启，首次使用允许添加 VPN 配置即可。</li>
-        </ol>
-      `
-    },
-    {
-      slug: 'macos',
-      title: 'macOS平台Clash Verge与Surge配置教程 - 系统代理排错 - ClashHub',
-      h1: 'macOS电脑配置机场节点与开机自启教程',
-      desc: '苹果 Mac 电脑配置科学上网详细教程，涵盖 M系列芯片/Intel芯片机型使用 Clash Verge Rev 与 Surge，解决终端代理与 TUN 模式设置。',
-      content: `
-        <h2>一、Mac平台推荐方案</h2>
-        <p>对于大多数日常上网和开发工作者，推荐免费开源的 <strong>Clash Verge Rev (支持 Apple Silicon 原生运行)</strong>。对于重度网络极客与专业开发人员，商业软件 <strong>Surge for Mac</strong> 是终极选择。</p>
+      <!-- 教程卡片列表 -->
+      <div class="card-grid card-grid-2">
+        ${guidesData.map(g => `
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-primary-light); color:var(--color-primary); padding:2px 8px; border-radius:4px; font-weight:700;">
+                ${g.category === 'Special' ? '硬件/网络' : g.category}
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">${g.readTime}阅读</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.15rem;"><a href="./${g.slug}.html">${g.h1}</a></h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              ${g.desc}
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./${g.slug}.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">查看详细教程 →</a>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
 
-        <h2>二、TUN 虚拟网卡模式（解决终端与复杂App代理）</h2>
-        <p>部分开发工具（如 Git clone、Docker、Homebrew、终端 curl）不读取系统 HTTP 代理。在 Clash Verge Rev 中开启「TUN 模式」，即可接管电脑所有网卡的全部流量，实现全局无感知加速。</p>
-      `
-    }
-  ];
+  const portalHtml = renderLayout({
+    title: '全平台科学上网客户端配置教程中心 (30篇保姆级图文) - ClashHub',
+    description: 'ClashHub 教程中心：收录 30 篇 Windows、macOS、iOS小火箭、Android、软路由OpenWrt与游戏主机的保姆级科学上网图文配置指引。',
+    canonicalPath: '/guides/index.html',
+    h1: '全平台客户端配置与使用教程中心 (共 30 篇)',
+    content: portalContent,
+    depth: 1,
+    activeNav: 'guides'
+  });
 
-  guides.forEach(g => {
+  registerPage('/guides/index.html', '2026-03-20', '0.9', 'weekly');
+  outputFile('guides/index.html', portalHtml);
+
+  // 6.2 编译生成每一篇独立的指南详情页 (30篇)
+  guidesData.forEach(g => {
     const fullContent = `
       <div class="container article-container" style="padding-top:2rem;">
         <nav class="breadcrumbs">
           <a href="../index.html">首页</a> &gt; 
-          <a href="./windows.html">配置教程</a> &gt; 
+          <a href="./index.html">教程中心</a> &gt; 
           <span>${g.h1}</span>
         </nav>
         
@@ -1102,8 +1070,8 @@ function buildGuidePages() {
           <h1 class="article-title">${g.h1}</h1>
           <div class="article-meta">
             <span>最后修订：2026-03-20</span>
-            <span>阅读时长：约 5 分钟</span>
-            <span>类别：新手保姆级图文指南</span>
+            <span>阅读时长：约 ${g.readTime}</span>
+            <span>适用平台：${g.category === 'Special' ? '特殊硬件/路由器' : g.category}</span>
           </div>
         </header>
 
@@ -1116,8 +1084,13 @@ function buildGuidePages() {
           <ul>
             <li><a href="../review/breezenet.html">微风网络 Breezenet</a> - 优质 IEPL 专线，全客户端自动适配</li>
             <li><a href="../review/feimaoyun.html">飞猫云</a> - 平价大流量，一键导入支持完善</li>
+            <li><a href="../review/feiv.html">飞V</a> - ¥4.9起步，备用不限时套餐首选</li>
             <li><a href="../ranking/overall.html">查看完整全网14大机场天梯排行榜 →</a></li>
           </ul>
+
+          <div style="margin-top:2.5rem; text-align:center;">
+            <a href="./index.html" class="btn btn-secondary">← 返回全平台教程中心目录</a>
+          </div>
         </div>
       </div>
     `;
@@ -1138,103 +1111,90 @@ function buildGuidePages() {
 }
 
 // ==========================================
-// 7. 生成博客文章 blog/*.html (5 articles)
+// 7. 生成博客文章中心 blog/index.html 与 blog/*.html (共100篇)
 // ==========================================
 function buildBlogPages() {
-  const blogs = [
-    {
-      slug: 'prevent-exit-scam',
-      title: '机场跑路防坑指南 - 识破超低价年付与假专线套路 - ClashHub',
-      h1: '如何预防机场跑路风险：理性选购与订阅防坑指南',
-      desc: '深度揭秘机场行业跑路骗局逻辑，详解“传销资金盘式低价年付”、“虚假专线宣传”与跑路前的预警征兆，帮助用户保护自身财产安全。',
-      content: `
-        <h2>一、机场跑路的底层经济学逻辑</h2>
-        <p>很多新手不理解为什么机场会跑路。实际上，带宽、入口 BGP 服务器、境外落地物理服务器和专线物理电路都是有固定月度刚性成本的。正规 IEPL 专线每 Gbps 成本每月高达数千至上万元。</p>
-        <p>当一个服务商以「9.9元包三年」或「39元永久不限时」为噱头时，其收取的资金在前期被大量挥霍，而服务器成本却随着老用户使用持续递增。一旦后续新付费用户放缓，入不敷出就会导致资金链彻底断裂，服主选择关站失联。</p>
+  // 7.1 博客文章门户主页 blog/index.html
+  const blogCategories = ['全部', '网络协议', '线路架构', '选购防坑', 'AI解锁', '流媒体', '规则调优', '安全隐私'];
 
-        <h2>二、跑路前的五大明显预警信号</h2>
-        <ul>
-          <li><strong>突然推出极其诱人的超低折扣：</strong>例如平日不打折，突然推出买一送二或终身会员疯狂吸金；</li>
-          <li><strong>官方群组大面积开启全员禁言：</strong>客服工单数天无人回应；</li>
-          <li><strong>大量节点变灰且长时间不修复：</strong>线路仅剩一两只备用公网勉强维持；</li>
-          <li><strong>频繁更换支付渠道与收款商户名；</strong></li>
-          <li><strong>官方推特或社交媒体账号注销或停止更新。</strong></li>
-        </ul>
-      `
-    },
-    {
-      slug: 'protocols-comparison',
-      title: 'Shadowsocks vs Trojan vs VLESS - 2026主流代理协议深度评测 - ClashHub',
-      h1: '主流科学上网代理协议全方位评测与性能对比',
-      desc: '全面对比 Shadowsocks、Trojan、Vmess、VLESS Reality、Hysteria2 与 TUIC 等现代代理协议在伪装特征、抗封锁能力与 CPU 资源开销方面的表现。',
-      content: `
-        <h2>一、协议演进史概览</h2>
-        <p>科学上网协议从早期的无伪装对称加密（如原版 SS），发展到模仿正常 HTTPS 流量的 TLS 握手伪装（Trojan、VLESS），再到如今利用 UDP 高速穿透的 QUIC 架构（Hysteria2、TUIC）。</p>
+  const portalContent = `
+    <div class="container" style="padding-top:2rem; padding-bottom:3rem;">
+      <nav class="breadcrumbs">
+        <a href="../index.html">首页</a> &gt; 
+        <span>技术干货与行业博文</span>
+      </nav>
 
-        <h2>二、主流协议核心特性横向对比</h2>
-        <div class="table-wrapper">
-          <table class="data-table">
-            <thead>
-              <tr><th>协议类型</th><th>主要优势</th><th>潜在劣势</th><th>推荐使用场景</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Shadowsocks</strong></td><td>协议极度轻量，路由器/低功耗设备CPU占用低</td><td>无TLS伪装，直连极易被主动探测阻断</td><td>IEPL/IPLC 物理内网专线内部传输</td></tr>
-              <tr><td><strong>Trojan</strong></td><td>直接伪装为标准 HTTPS 流量，抗封锁能力强</td><td>需要绑定有效域名与证书，延迟略高于原版SS</td><td>公网中继、自建中转</td></tr>
-              <tr><td><strong>VLESS</strong></td><td>去掉了复杂特征，支持轻量级 TLS 封装</td><td>需较新的客户端支持</td><td>现代高速节点主力协议</td></tr>
-            </tbody>
-          </table>
-        </div>
-      `
-    },
-    {
-      slug: 'direct-vs-relay-lines',
-      title: '直连线路、公网中继与内网专线区别详解 - ClashHub',
-      h1: '直连、公网中继与IEPL内网专线稳定性对比全解',
-      desc: '用通俗易懂的语言彻底讲清楚直连（Direct）、公网中继（Relay）与 IEPL/IPLC 内网专线的技术区别，让你不再被不良商家的名词忽悠。',
-      content: `
-        <h2>一、三种线路的传输链路对比</h2>
-        <p><strong>1. 直连线路（Direct）：</strong>客户端设备 → 境内公网 → 国际出口互联点 GFW → 境外落地服务器。这种链路完全暴露在公网环境下，晚高峰国际出口拥堵严重，且 IP 极易被墙。</p>
-        <p><strong>2. 公网中继（Relay）：</strong>客户端设备 → 境内优质 BGP 节点 → 公网加密隧道 → 境外落地服务器。入口在国内，延迟降低，但中继到境外依然要走公网国际出口。</p>
-        <p><strong>3. IEPL/IPLC 跨境内网专线：</strong>客户端设备 → 境内入口机房 → 运营商物理专线（不过 GFW） → 境外 POP 节点机房 → 落地机房。延迟恒定、零丢包、不受网络敏感期波及。</p>
-      `
-    },
-    {
-      slug: 'clash-rules-guide',
-      title: 'Clash分流规则详解 - Rule-Providers与精准分流实操 - ClashHub',
-      h1: 'Clash分流规则详解：实现国内秒开与海外智能加速',
-      desc: '教你如何配置 Clash 的 Rule-Providers 与策略组，实现国内应用直连、海外常用网站走代理、局域网设备互通的最优分流体验。',
-      content: `
-        <h2>一、为什么分流对网络体验至关重要</h2>
-        <p>如果所有网络请求都走代理，不仅会大幅消耗你的机场月度流量，还会导致国内软件（如微信、淘宝、网易云音乐、Bilibili）定位异常或提示账号登录异地风险。合理的规则分流能让网络畅通无阻。</p>
-      `
-    },
-    {
-      slug: 'dns-leak-protection',
-      title: '科学上网防止DNS泄漏与WebRTC真实IP暴露安全指南 - ClashHub',
-      h1: '科学上网隐私保护：防止DNS泄漏与真实IP外泄全指南',
-      desc: '解析科学上网过程中的 DNS 污染与 DNS 泄漏风险，指导用户如何通过正确配置 DoH/DoT 与屏蔽浏览器 WebRTC 避免真实地理位置暴露。',
-      content: `
-        <h2>一、什么是 DNS 泄漏？</h2>
-        <p>即使你的网页数据流量通过加密代理传输，如果你的域名解析请求（DNS 查询）依然发往了本地运营商的 DNS 服务器，你的访问目标就会被完整记录。开启客户端的 Fake-IP 模式或远程 DNS 解析是防泄漏的关键。</p>
-      `
-    }
-  ];
+      <header class="article-header">
+        <h1 class="article-title">科学上网技术深度观察与行业避坑专栏 (共 100 篇)</h1>
+        <p style="color:var(--color-text-secondary); font-size:1.05rem;">
+          系统化梳理网络协议演进、跨境物理内网专线架构、AI与流媒体解锁原理、Clash 高级分流调优及安全防坑策略。
+        </p>
+      </header>
 
-  blogs.forEach(b => {
+      <!-- 分类标签 -->
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:2rem;">
+        ${blogCategories.map(c => `
+          <span class="compare-pill" style="cursor:default;">
+            ${c}
+          </span>
+        `).join('')}
+      </div>
+
+      <!-- 100 篇完整文章列表 -->
+      <div class="card-grid card-grid-2">
+        ${blogsData.map(b => `
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                ${b.category}
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">${b.readTime}</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./${b.slug}.html">${b.h1}</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              ${b.desc}
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./${b.slug}.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  const portalHtml = renderLayout({
+    title: '科学上网技术干货与避坑指南知识库 (100篇深度专栏) - ClashHub',
+    description: 'ClashHub 行业博客专栏：收录 100 篇深度网络通信技术博文，涵盖代理协议评测、专线架构剖析、AI/流媒体解锁指南与防跑路防坑手册。',
+    canonicalPath: '/blog/index.html',
+    h1: '科学上网技术深度观察与行业避坑专栏 (共 100 篇)',
+    content: portalContent,
+    depth: 1,
+    activeNav: 'blog'
+  });
+
+  registerPage('/blog/index.html', '2026-03-20', '0.9', 'weekly');
+  outputFile('blog/index.html', portalHtml);
+
+  // 7.2 编译生成每一篇独立博文详情页 (100篇)
+  blogsData.forEach(b => {
     const fullContent = `
       <div class="container article-container" style="padding-top:2rem;">
         <nav class="breadcrumbs">
           <a href="../index.html">首页</a> &gt; 
-          <a href="./prevent-exit-scam.html">行业干货</a> &gt; 
+          <a href="./index.html">行业干货</a> &gt; 
           <span>${b.h1}</span>
         </nav>
         
         <header class="article-header">
           <h1 class="article-title">${b.h1}</h1>
           <div class="article-meta">
-            <span>发布日期：2026-03-20</span>
-            <span>作者：ClashHub 网络研究组</span>
-            <span>分类：安全与技术深度</span>
+            <span>发布日期：${b.date}</span>
+            <span>分类：${b.category}</span>
+            <span>阅读时长：约 ${b.readTime}</span>
+            <span>来源：ClashHub 独立网络研究中心</span>
           </div>
         </header>
 
@@ -1242,8 +1202,8 @@ function buildBlogPages() {
           <p class="quick-answer">${b.desc}</p>
           ${b.content}
 
-          <div style="margin-top:2.5rem; padding:1.25rem; background:var(--color-surface-alt); border-radius:var(--radius-md);">
-            <strong>想了解值得信赖的节点服务商？</strong> 欢迎查阅 <a href="../ranking/overall.html">2026优质机场节点综合排行榜</a>，所有数据均真实公开。
+          <div style="margin-top:2.5rem; text-align:center;">
+            <a href="./index.html" class="btn btn-secondary">← 返回全部技术干货专栏目录 (100篇)</a>
           </div>
         </div>
       </div>
@@ -1259,7 +1219,7 @@ function buildBlogPages() {
       activeNav: 'blog'
     });
 
-    registerPage(`/blog/${b.slug}.html`, '2026-03-20', '0.8', 'monthly');
+    registerPage(`/blog/${b.slug}.html`, b.date, '0.8', 'monthly');
     outputFile(`blog/${b.slug}.html`, html);
   });
 }
@@ -1554,7 +1514,7 @@ Sitemap: https://${DOMAIN}/sitemap.xml
 // 主入口
 // ==========================================
 function main() {
-  console.log('=== 开始编译 ClashHub.blog 14大品牌纯静态全站 ===');
+  console.log('=== 开始编译 ClashHub.blog (14机场 + 30教程 + 100博文) 纯静态全站 ===');
   buildHomepage();
   buildRecommendPages();
   buildRankingPages();

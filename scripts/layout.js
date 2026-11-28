@@ -93,8 +93,8 @@ ${JSON.stringify(defaultSchema, null, 2)}
           <a href="${relPrefix}recommend/budget.html" class="nav-link ${activeNav === 'recommend' ? 'active' : ''}">机场推荐</a>
           <a href="${relPrefix}ranking/overall.html" class="nav-link ${activeNav === 'ranking' ? 'active' : ''}">节点排行</a>
           <a href="${relPrefix}compare/index.html" class="nav-link ${activeNav === 'compare' ? 'active' : ''}">在线对比</a>
-          <a href="${relPrefix}guides/windows.html" class="nav-link ${activeNav === 'guides' ? 'active' : ''}">配置教程</a>
-          <a href="${relPrefix}blog/prevent-exit-scam.html" class="nav-link ${activeNav === 'blog' ? 'active' : ''}">行业干货</a>
+          <a href="${relPrefix}guides/index.html" class="nav-link ${activeNav === 'guides' ? 'active' : ''}">配置教程</a>
+          <a href="${relPrefix}blog/index.html" class="nav-link ${activeNav === 'blog' ? 'active' : ''}">行业干货</a>
         </nav>
       </div>
 
@@ -116,8 +116,8 @@ ${JSON.stringify(defaultSchema, null, 2)}
       <a href="${relPrefix}recommend/budget.html" class="mobile-nav-link">机场推荐专题</a>
       <a href="${relPrefix}ranking/overall.html" class="mobile-nav-link">综合排行榜</a>
       <a href="${relPrefix}compare/index.html" class="mobile-nav-link">机场在线横向对比</a>
-      <a href="${relPrefix}guides/windows.html" class="mobile-nav-link">客户端配置教程</a>
-      <a href="${relPrefix}blog/prevent-exit-scam.html" class="mobile-nav-link">博客与避坑经验</a>
+      <a href="${relPrefix}guides/index.html" class="mobile-nav-link">客户端配置教程大全 (30篇)</a>
+      <a href="${relPrefix}blog/index.html" class="mobile-nav-link">技术干货与避坑指南 (100篇)</a>
       <a href="${relPrefix}glossary/iepl-line.html" class="mobile-nav-link">技术词汇百科</a>
       <a href="${relPrefix}about/index.html" class="mobile-nav-link">关于我们与评测标准</a>
     </div>

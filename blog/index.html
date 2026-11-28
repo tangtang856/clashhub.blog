@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>科学上网技术干货与避坑指南知识库 (100篇深度专栏) - ClashHub</title>
+  <meta name="description" content="ClashHub 行业博客专栏：收录 100 篇深度网络通信技术博文，涵盖代理协议评测、专线架构剖析、AI/流媒体解锁指南与防跑路防坑手册。">
+  <link rel="canonical" href="https://clashhub.blog/blog/index.html">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph / Bing Social -->
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="科学上网技术干货与避坑指南知识库 (100篇深度专栏) - ClashHub">
+  <meta property="og:description" content="ClashHub 行业博客专栏：收录 100 篇深度网络通信技术博文，涵盖代理协议评测、专线架构剖析、AI/流媒体解锁指南与防跑路防坑手册。">
+  <meta property="og:url" content="https://clashhub.blog/blog/index.html">
+  <meta property="og:site_name" content="ClashHub 机场资讯网">
+  
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="科学上网技术干货与避坑指南知识库 (100篇深度专栏) - ClashHub">
+  <meta name="twitter:description" content="ClashHub 行业博客专栏：收录 100 篇深度网络通信技术博文，涵盖代理协议评测、专线架构剖析、AI/流媒体解锁指南与防跑路防坑手册。">
+
+  <!-- 纯原生样式与脚本 (严格相对路径) -->
+  <link rel="stylesheet" href="../css/style.css">
+  <script defer src="../js/main.js"></script>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://clashhub.blog/#website",
+      "url": "https://clashhub.blog/",
+      "name": "ClashHub",
+      "description": "专业中文机场节点推荐、评测与梯子VPN选购指南门户",
+      "publisher": {
+        "@type": "Organization",
+        "name": "ClashHub Editorial Team",
+        "url": "https://clashhub.blog/"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="../index.html" class="brand-logo">
+          <span>ClashHub</span>
+          <span class="brand-badge">2026节点指南</span>
+        </a>
+        
+        <nav class="nav-desktop">
+          <a href="../index.html" class="nav-link ">首页</a>
+          <a href="../recommend/budget.html" class="nav-link ">机场推荐</a>
+          <a href="../ranking/overall.html" class="nav-link ">节点排行</a>
+          <a href="../compare/index.html" class="nav-link ">在线对比</a>
+          <a href="../guides/index.html" class="nav-link ">配置教程</a>
+          <a href="../blog/index.html" class="nav-link active">行业干货</a>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <a href="../recommend/stable.html" class="nav-cta">防断连专线</a>
+        <button class="mobile-toggle" aria-expanded="false" aria-label="展开导航菜单">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 移动端抽屉菜单 -->
+    <div class="mobile-menu">
+      <a href="../index.html" class="mobile-nav-link">网站首页</a>
+      <a href="../recommend/budget.html" class="mobile-nav-link">机场推荐专题</a>
+      <a href="../ranking/overall.html" class="mobile-nav-link">综合排行榜</a>
+      <a href="../compare/index.html" class="mobile-nav-link">机场在线横向对比</a>
+      <a href="../guides/index.html" class="mobile-nav-link">客户端配置教程大全 (30篇)</a>
+      <a href="../blog/index.html" class="mobile-nav-link">技术干货与避坑指南 (100篇)</a>
+      <a href="../glossary/iepl-line.html" class="mobile-nav-link">技术词汇百科</a>
+      <a href="../about/index.html" class="mobile-nav-link">关于我们与评测标准</a>
+    </div>
+  </header>
+
+  <!-- 主要页面内容 -->
+  <main>
+    
+    <div class="container" style="padding-top:2rem; padding-bottom:3rem;">
+      <nav class="breadcrumbs">
+        <a href="../index.html">首页</a> &gt; 
+        <span>技术干货与行业博文</span>
+      </nav>
+
+      <header class="article-header">
+        <h1 class="article-title">科学上网技术深度观察与行业避坑专栏 (共 100 篇)</h1>
+        <p style="color:var(--color-text-secondary); font-size:1.05rem;">
+          系统化梳理网络协议演进、跨境物理内网专线架构、AI与流媒体解锁原理、Clash 高级分流调优及安全防坑策略。
+        </p>
+      </header>
+
+      <!-- 分类标签 -->
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:2rem;">
+        
+          <span class="compare-pill" style="cursor:default;">
+            全部
+          </span>
+        
+          <span class="compare-pill" style="cursor:default;">
+            网络协议
+          </span>
+        
+          <span class="compare-pill" style="cursor:default;">
+            线路架构
+          </span>
+        
+          <span class="compare-pill" style="cursor:default;">
+            选购防坑
+          </span>
+        
+          <span class="compare-pill" style="cursor:default;">
+            AI解锁
+          </span>
+        
+          <span class="compare-pill" style="cursor:default;">
+            流媒体
+          </span>
+        
+          <span class="compare-pill" style="cursor:default;">
+            规则调优
+          </span>
+        
+          <span class="compare-pill" style="cursor:default;">
+            安全隐私
+          </span>
+        
+      </div>
+
+      <!-- 100 篇完整文章列表 -->
+      <div class="card-grid card-grid-2">
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                网络协议
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./protocols-comparison.html">主流科学上网代理协议全方位评测与性能对比</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              全面对比 Shadowsocks、Trojan、Vmess、VLESS Reality、Hysteria2 与 TUIC 等现代代理协议在伪装特征、抗封锁能力与 CPU 资源开销方面的表现。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./protocols-comparison.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                网络协议
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./vless-reality-deep-dive.html">VLESS Reality 原理与实战全景解析：为什么它能做到近乎免疫封锁</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              深入剖析 Xray 团队推出的 VLESS Reality 伪装机制，解析其如何借用正常海外大厂 TLS 证书绕过防火墙的主动嗅探与特征识别。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./vless-reality-deep-dive.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                网络协议
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./hysteria2-protocol-guide.html">Hysteria 2 协议深度评测：恶劣弱网环境下的极限破局者</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              解析 Hysteria 2 拥塞控制算法与基于 UDP 的 QUIC 优化机制，评估校园网、长城宽带与移动网络下的高丢包穿透表现。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./hysteria2-protocol-guide.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                网络协议
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./tuic-v5-protocol-review.html">TUIC 协议技术全解：零 RTT 握手与极速 TCP 流转发体验</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              探讨 TUIC 协议在多路复用、0-RTT 握手开销及 UDP 穿透上的创新，对比其与 Trojan 和 Hysteria2 的实际体验差距。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./tuic-v5-protocol-review.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                网络协议
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./trojan-tls-censorship.html">Trojan 代理协议机制剖析：为什么伪装为 HTTPS 是最稳健的防线</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              解析 Trojan 协议摒弃自研加密算法、直接借助标准 TLS/HTTPS 隧道伪装的技术细节与防主动探测能力。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./trojan-tls-censorship.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                网络协议
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./shadowsocks-2022-standard.html">Shadowsocks 2022 规范全面解读：老牌协议的新生与安全性重构</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              剖析原版 Shadowsocks 遭遇重放攻击的历史痛点，解读 Shadowsocks-2022 如何通过严格的报头会话认证恢复专线王者地位。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./shadowsocks-2022-standard.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                网络协议
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">7 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./wireguard-vs-shadowsocks.html">WireGuard 与 Shadowsocks 本质差异对比：从加密特征看防封锁能力</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              深入对比网络层 VPN（WireGuard/OpenVPN）与传输层代理（Shadowsocks）的握手特征，揭示传统商业 VPN 在国内水土不服的根源。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./wireguard-vs-shadowsocks.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                网络协议
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">8 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./grpc-proxy-transport.html">gRPC 代理传输模式全景解析：极速多路复用与高并发连接优化</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              剖析 HTTP/2 与 gRPC 流式传输在跨国网络中的表现，如何避免频繁 TCP 三次握手提升小文件与网页秒开速度。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./grpc-proxy-transport.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                网络协议
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">8 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./http3-quic-proxy-future.html">HTTP/3 与 QUIC 驱动代理革新：告别 HOL 队头阻塞的高速通信体验</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              探讨 QUIC 协议如何从根本上解决 TCP 传输中的队头阻塞（Head-of-Line Blocking）难题，带来丝滑的网络连接。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./http3-quic-proxy-future.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                网络协议
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./tcp-bbr-congestion-control.html">TCP BBR 拥塞控制原理解密：让境外 VPS 节点速度翻倍的黑科技</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              对比传统 Cubic/Reno 基于丢包的被动拥塞控制与 Google BBR 基于实时带宽瓶颈的主动探测机制，解析提速原理。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./tcp-bbr-congestion-control.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                网络协议
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./tls-fingerprint-ja3-uTLS.html">TLS 指纹 (JA3/JA4) 与 uTLS 伪装：解密现代代理的隐身斗篷</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              解析审查设备如何根据客户端 TLS 握手特征识别非常规网络工具，以及 uTLS 如何模拟 Chrome/Safari 真实浏览器指纹。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./tls-fingerprint-ja3-uTLS.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                网络协议
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./multipath-tcp-mptcp.html">MPTCP 多路径传输聚合：双网卡与多线路同时并发加速探秘</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              探索利用多线网络（如蜂窝移动网络 + Wi-Fi）同时并发分流数据包的高级技术架构与未来趋势。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./multipath-tcp-mptcp.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                网络协议
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">7 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./ipv6-proxy-routing.html">IPv6 科学上网全方位剖析：地址池纯净度与跨境路由质量实测</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              评估纯 IPv6 节点的低风控优势与晚高峰互联互通延迟瓶颈，解答用户对 IPv6 节点的选购疑惑。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./ipv6-proxy-routing.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                网络协议
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./dns-doh-dot-security.html">DNS-over-HTTPS (DoH) 与 DoT 深度解析：保护每一次域名查询的隐私</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              详解传统明文 DNS 53 端口为何被随意篡改劫持，指导用户通过 DoH/DoT 加密解析筑牢安全第一道防线。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./dns-doh-dot-security.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                网络协议
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./aes-vs-chacha20-benchmark.html">加密算法性能大PK：AES-GCM 与 ChaCha20 在软路由上的真实算力损耗</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              分析 CPU 硬件 AES 指令集支持对加密吞吐量的决定性影响，指导软路由与老旧手机用户正确选择节点加密套件。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./aes-vs-chacha20-benchmark.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                线路架构
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./direct-vs-relay-lines.html">直连、公网中继与IEPL内网专线稳定性对比全解</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              用通俗易懂的语言彻底讲清楚直连（Direct）、公网中继（Relay）与 IEPL/IPLC 内网专线的技术区别，让你不再被不良商家的名词忽悠。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./direct-vs-relay-lines.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                线路架构
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">7 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./iplc-vs-iepl-difference.html">IPLC 与 IEPL 深度对比：两代跨境物理内网专线的真实技术差距</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              深入探讨国际私有租用线路（IPLC）与国际以太网专线（IEPL）的协议封装层级、抖动表现与成本构成。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./iplc-vs-iepl-difference.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                线路架构
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./bgp-multi-entrance-routing.html">BGP 入口智能路由原理解密：让三网用户均享超低首包延迟的核心秘密</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              解析单线入口导致跨网访问丢包严重的行业通病，剖析全国多地 BGP 入口对网络稳定性的巨大提升。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./bgp-multi-entrance-routing.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                线路架构
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./cn2-gia-network-explained.html">电信 CN2 GIA (AS4809) 线路深度解析：晚高峰高速跑满的公网王者</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              对比传统 163 骨干网（AS4134）、CN2 GT 与顶级 CN2 GIA 的路由优先级与国际出口带宽资源。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./cn2-gia-network-explained.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                线路架构
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">7 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./unicom-as9929-cmin2-lines.html">联通 9929 与移动 CMIN2 深度剖析：公网精品线路的崛起与选型指南</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              分析中国联通 A网（AS9929）与中国移动 CMIN2（AS58807）在跨境大带宽与轻度拥堵环境下的卓越表现。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./unicom-as9929-cmin2-lines.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                线路架构
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./submarine-cables-outages.html">亚太海底光缆图鉴与断缆危机：优秀机场如何实现秒级多海缆自动冗余</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              介绍 APG、TPE、SJC 等亚太主力海底光缆，解释地震海啸断缆时优秀专线机场如何自动切换陆缆容灾。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./submarine-cables-outages.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                线路架构
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">8 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./cloudflare-warp-explained.html">Cloudflare WARP 深度评测：免费无限流量背后的网络瓶颈与解锁局限</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              实测 Cloudflare WARP 客户端与优选 IP 脚本的实际速率，揭示其由于 Anycast 路由漂移导致的断流原因。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./cloudflare-warp-explained.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                线路架构
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">8 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./node-multiplier-truth.html">揭秘机场节点倍率体系：高低倍率节点如何科学搭配省流不踩雷</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              深入分析服务商设立不同倍率的带宽成本逻辑，指导用户合理使用低倍率下载大文件、高倍率打游戏。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./node-multiplier-truth.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                线路架构
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./packet-loss-jitter-testing.html">网络质量深度三要素：延迟、丢包与抖动对视频与游戏的决定性影响</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              用实测数据解释为何 Ping 虽低但丢包哪怕只有 5% 就会导致视频大幅降速降画质与网页打不开。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./packet-loss-jitter-testing.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                线路架构
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./sla-uptime-airport-quality.html">服务等级协议 (SLA) 深度解密：辨识真假商业级高可用节点服务商</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              计算 99% 与 99.9% 在线率对应的每月停机时间容忍度，揭露部分不良小商家虚假宣称 100% 在线的谎言。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./sla-uptime-airport-quality.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                线路架构
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./dynamic-routing-failover.html">高可用架构揭秘：智能 DNS 调度与多入口秒级无感故障转移实操</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              剖析成熟机场如何在入口服务器遭受阻断或机房断电时，通过健康度心跳检查自动将用户流量切换至备用入口。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./dynamic-routing-failover.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                线路架构
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./reverse-proxy-nat-tunnel.html">中继端口转发与 NAT 穿透：机场境内入口如何建立加密安全数据管道</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              解释国内入口机器如何接收客户端连接，并通过安全私有隧道将数据封装后传输至海外境外落地服务器。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./reverse-proxy-nat-tunnel.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                线路架构
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./transit-latency-bottlenecks.html">光纤传输的物理边界：从光速与路由跳数看不同地域的最低极限延迟</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              用光在二氧化硅光纤中的传播速度公式计算各大主流区域（港日美新欧）的理论最低延迟，辨识虚假测速。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./transit-latency-bottlenecks.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                线路架构
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./datacenter-peering-ix.html">Equinix 与 HKIX 互联内幕：落地机房带宽吞吐能力如何决定晚高峰上限</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              介绍沙田 Mega-i、东京 Equinix TY8 等全球顶级互联网交换节点，为何大厂直连机房能保证 8K 极速秒开。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./datacenter-peering-ix.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                线路架构
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">8 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./load-balancing-in-airports.html">多节点负载均衡全攻略：如何利用客户端并发策略榨干千兆家庭宽带</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              实操讲解在 Clash 和小火箭中开启多节点 Round-robin 轮询与 Consistent Hashing 一致性哈希加速大文件下载。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./load-balancing-in-airports.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                选购防坑
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./prevent-exit-scam.html">如何预防机场跑路风险：理性选购与订阅防坑指南</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              深度揭秘机场行业跑路骗局逻辑，详解“传销资金盘式低价年付”、“虚假专线宣传”与跑路前的预警征兆，帮助用户保护自身财产安全。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./prevent-exit-scam.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                选购防坑
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./monthly-vs-yearly-subscription.html">订阅周期权衡：为什么我们始终强烈建议新手机场优先按月付费</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              从资金安全、试错成本、线路抗风险能力和商家促销套路等多个维度深度剖析，算清每一笔账。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./monthly-vs-yearly-subscription.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                选购防坑
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./lifetime-plan-scam-analysis.html">永久套餐谎言大起底：为什么号称终身无限流量的机场必死无疑</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              从机房租金、国际物理专线刚性带宽成本的财务模型出发，揭露黑心服主短期圈钱卷款跑路的恶劣行径。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./lifetime-plan-scam-analysis.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                选购防坑
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./why-one-yuan-airports-congested.html">超低价一元机场全景真相：羊毛出在羊身上与公网严重超卖的必然归宿</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              详细测试超低价公开机场的严重丢包率与 IP 大面积被封现状，探讨其仅宜充当紧急备用沙盒的定位。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./why-one-yuan-airports-congested.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                选购防坑
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./free-vs-paid-proxies-risks.html">天上不会掉馅饼：使用免费公开翻墙节点的六大安全隐患与风险警示</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              剖析黑客搭建免费节点恶意抓取用户明文数据包、植入欺诈广告与盗取数字货币钱包的真实案例。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./free-vs-paid-proxies-risks.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                选购防坑
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./how-to-verify-real-iplc-lines.html">照妖镜自测法：教你用 Ping、Traceroute 与晚高峰测速揪出假专线</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              手把手教你使用 BestTrace / NextTrace 查看路由跳数，通过是否经过国内 59.43 等骨干节点辨识真假内网专线。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./how-to-verify-real-iplc-lines.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                选购防坑
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./student-budget-airport-choice.html">学生党高性价比选购宝典：月花一杯奶茶钱畅享稳定科研与学习网络</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              专为高校研究生、本科生定制的高性价比选购策略，如何用极低的预算稳定查阅 Google Scholar 与 GitHub。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./student-budget-airport-choice.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                选购防坑
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./business-enterprise-compliance.html">企业外贸网络选购防雷：独享固定静态原生 IP 与多账号防关联策略</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              解答亚马逊、Shopee、独立站卖家最为关注的 IP 纯净度、防频繁换 IP 导致封店封号的核心合规策略。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./business-enterprise-compliance.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                选购防坑
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./dual-airport-backup-strategy.html">永远不断网的主备容灾方案：一家主力专线 + 一家备用平价的最佳组合</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              指导重度依赖海外网络的用户如何通过不同技术路线的服务商组合，确保在任何网络突发情况下平稳在线。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./dual-airport-backup-strategy.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                选购防坑
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./peak-hours-throttling-truth.html">晚高峰测速大揭秘：为什么只有在晚上 21 点测出的速率才代表真实水平</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              剖析不良商家在白天闲时开放满速吸客、在晚高峰晚黄金时段粗暴限流或超卖几千人的行业内幕。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./peak-hours-throttling-truth.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                选购防坑
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./speedtest-vs-fast-vs-youtube.html">测速工具横向大比拼：教你看懂压测数据与实际视频缓存流速的差异</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              对比 Ookla Speedtest 机房近距离测速、Netflix Fast 真实流媒体测速与 YouTube Stats for nerds 实际吞吐。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./speedtest-vs-fast-vs-youtube.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                选购防坑
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">7 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./airport-refund-policy-analysis.html">退款政策暗箱排查：购前务必看清的服务协议 (TOS) 隐藏陷阱</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              分析代理行业普遍的虚拟商品不退款原则，强调“先月付试用确认无误再长期订阅”的自保逻辑。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./airport-refund-policy-analysis.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                选购防坑
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">7 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./payment-gateway-risk-control.html">支付通道安全观察：第三方虚拟币与免签收单接口的安全防范要点</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              解析易支付等聚合接口的运作逻辑，指导用户在结算时防范付款信息外泄与恶意扣费陷阱。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./payment-gateway-risk-control.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                选购防坑
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">8 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./airport-telegram-group-culture.html">社群观察法：通过官方交流群活跃度与问题处理速度快速看清服主态度</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              教新手通过进群看有无全员禁言、工单回复速度和节点公告频次，准确判断该服务商是否处于良性运维状态。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./airport-telegram-group-culture.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                选购防坑
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">8 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./switch-airports-checklist.html">无缝换乘新机场全步骤：从清理老旧订阅到新客户端分流优化清单</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              手把手指导用户如何优雅注销老旧不良机场，安全平稳地将全平台客户端迁移至新的高品质服务商。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./switch-airports-checklist.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                AI解锁
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">8 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./chatgpt-access-denied-fix.html">彻底解决 ChatGPT 访问拒绝 (Access Denied) 与 Cloudflare 拦截全指南</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              针对 OpenAI 对机房 IP 与代理节点的严苛拉黑风控，提供选购原生住宅 IP 节点、开启全局代理与清理缓存的最佳实操。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./chatgpt-access-denied-fix.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                AI解锁
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./claude-account-ban-prevention.html">防范 Claude 3.5 封号保姆级指南：从节点 ASN 纯净度到浏览器指纹隔离</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              剖析 Anthropic 对节点 IP 跳跃和滥用机房 IP 的极度敏感机制，教你稳定使用 Claude 进行日常生产力开发。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./claude-account-ban-prevention.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                AI解锁
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./residential-ip-vs-datacenter-ip.html">住宅 IP 与数据中心 IP 深度对比：解锁 ChatGPT、Claude 与海外金融的核心钥匙</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              深入探讨 IP 数据库中 ASN 类型的标记机制，解释为何住宅宽带 IP 信任评分高达 99% 而机房 IP 频频遭拒。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./residential-ip-vs-datacenter-ip.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                AI解锁
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">7 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./openai-sora-video-access.html">面向大模型多媒体生成：打造超低延迟、千兆大带宽的 AI 创作专线</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              针对文生视频与高质量 AI 绘图的大文件传输需求，指导创作者挑选具备稳定千兆上行的专线节点。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./openai-sora-video-access.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                AI解锁
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">8 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./midjourney-discord-proxy-lag.html">Midjourney 创作者网络加速手册：解决 Discord Gateway 掉线与图片预览缓慢</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              配置针对 Discord 国际 CDN 域名的单独分流策略，让你的 AI 绘图出图实时预览不再卡顿。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./midjourney-discord-proxy-lag.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                AI解锁
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">8 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./gemini-advanced-geo-restrictions.html">解决 Gemini 地区受限问题：精选美区、日区高纯净原生节点配置指南</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              针对 Google 账号地区归属与 IP 双重检测机制，提供完美的节点切换与分流方案。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./gemini-advanced-geo-restrictions.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                AI解锁
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">8 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./perplexity-ai-unblock-guide.html">极速 Perplexity AI 体验：告别 Cloudflare 人机验证与频繁刷新</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              分析 Perplexity 在学术调研场景中的高频调用特征，教你搭配干净原生 IP 实现无感丝滑搜索。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./perplexity-ai-unblock-guide.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                AI解锁
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">7 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./tiktok-overseas-ecommerce-ip.html">TikTok 跨国运营与直播防限流攻略：原生双 ISP 节点的搭建与选型</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              指导 TikTok 运营者如何避免因黑产机房 IP 导致视频 0 播放、账号被限流或封禁。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./tiktok-overseas-ecommerce-ip.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                AI解锁
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./twitter-x-video-buffering-fix.html">Twitter (X) 超清秒开指南：提升国际社交媒体图文加载速率的最佳实践</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              剖析 X 平台视频流媒体服务器 CDN 架构，指导用户优化分流规则让推文秒开无等待。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./twitter-x-video-buffering-fix.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                AI解锁
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">7 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./google-scholar-captcha-loop.html">终结 Google Scholar 人机验证：学者与科研人员的干净节点选配秘籍</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              解析 Google 对高频文献爬取 IP 的惩罚机制，推荐科研专属低并发专线节点。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./google-scholar-captcha-loop.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                AI解锁
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">8 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./github-copilot-latency-optimization.html">程序员专属调优：优化 VS Code 与 JetBrains 的 Copilot 实时代码生成流速</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              将 Copilot 相关 API 域名（如 <code>api.githubcopilot.com</code>）单独路由至超低延迟专线，实现代码输入无感知秒级补全。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./github-copilot-latency-optimization.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                AI解锁
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./remote-work-cross-border-ip.html">跨境数字游民网络手册：在保证极速代理的同时确保企业合规访问</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              探讨远程办公开发者如何兼顾公司内网 VPN 与个人科学上网节点的协同运行。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./remote-work-cross-border-ip.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                AI解锁
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./paypal-risk-control-cross-border.html">跨境支付防风控：使用固定洁净节点保障海外资金账户安全的黄金法则</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              详细分析 PayPal、Stripe 等海外金融风控系统对异地登录的检测维度与安全应对措施。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./paypal-risk-control-cross-border.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                AI解锁
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./aws-gcp-cloud-console-proxy.html">云计算运维必备：一键秒开 AWS、GCP 与 Azure 海外云平台控制台</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              教你编写精确的分流规则，彻底告别海外云控制台登录死循环与资源清单加载超时。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./aws-gcp-cloud-console-proxy.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                AI解锁
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">7 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./steam-epic-foreign-store-region.html">游戏玩家防封指南：Steam 换区与购买海外限定游戏的网络注意事项</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              梳理 Steam 对商业代理与频繁跨区购买的监管条例，保障正版游戏资产安全。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./steam-epic-foreign-store-region.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                流媒体
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./netflix-native-unblock-guide.html">Netflix 奈飞解锁全攻略：搞懂 DNS 解锁与原生住宅 IP 的根本差距</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              教你辨别什么是“只能看自制剧（伪解锁）”与“全片库解锁（真原生）”，享受 4K HDR 顶级观影画质。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./netflix-native-unblock-guide.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                流媒体
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">8 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./disney-plus-error-73-fix.html">彻底搞定 Disney+ 登录报错 73 与黑屏缓冲：流媒体专线优化指南</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              分析迪士尼针对特定机房 IP 段实施的精准封锁策略，指导用户通过切换解锁节点恢复播放。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./disney-plus-error-73-fix.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                流媒体
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">7 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./youtube-4k-8k-buffer-optimization.html">YouTube 8K 超清极致体验：榨干千兆带宽的网络调优与节点选择</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              深入探讨 QUIC 协议开关、TCP 窗口大小对 YouTube 播放缓冲健康度（Buffer Health）的关键影响。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./youtube-4k-8k-buffer-optimization.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                流媒体
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./hbo-max-streaming-setup.html">Max (HBO) 畅享指南：追《权力的游戏》与最新院线大片的无卡顿网络方案</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              针对 Max 对美国本土原生机房的要求，推荐具备高稳定美西千兆线路的实力机场。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./hbo-max-streaming-setup.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                流媒体
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">8 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./bbc-iplayer-uk-residential-nodes.html">BBC iPlayer 原生解锁指南：免除 TV Licence 拦截畅享英国顶级纪录片</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              详解 BBC 对英格兰当地商业广播许可的审查逻辑与英国原生住宅节点的匹配技巧。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./bbc-iplayer-uk-residential-nodes.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                流媒体
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./bilibili-hk-tw-macau-routing.html">B站港澳台番剧解锁宝典：无需全局代理即可畅看限制级动漫新番</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              利用 Clash 分流规则仅将 <code>bilibili.com</code> 相关特定 API 请求路由至香港或台湾节点，主站依然国内直连秒开。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./bilibili-hk-tw-macau-routing.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                流媒体
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./bahamut-anime-crazy-taiwan-nodes.html">巴哈姆特动画疯观看指南：超清 1080P 动漫新番无删减版流畅播放</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              针对台湾中华电信 HiNet 与远传电信落地 IP 的特性，打造低延迟动画疯专属通道。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./bahamut-anime-crazy-taiwan-nodes.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                流媒体
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./tvb-anywhere-overseas-tv.html">海外华人与粤语观众必备：极速秒开 TVB Anywhere 与香港本地流媒体</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              针对香港本地宽带（HKT / 香港宽频 HKBN）原生 IP 的挑选指南，还原地道原声港剧。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./tvb-anywhere-overseas-tv.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                流媒体
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">7 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./spotify-family-region-sync.html">Spotify 跨国音乐畅享：海外账号跨区维护与防掉组安全技巧</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              指导用户如何每 14 天平稳进行异地打卡，避免因 IP 归属地与账号注册地长期不符被踢出家庭组。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./spotify-family-region-sync.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                流媒体
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./twitch-live-1080p-source-fix.html">Twitch 蓝光直播流畅播放攻略：降低实时 UDP 网络抖动的专线选择</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              分析 Twitch 实时流式分发网络对网络丢包的极高敏感度，指导玩家挑选低抖动专线。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./twitch-live-1080p-source-fix.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                流媒体
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">8 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./apple-music-lossless-proxy.html">Apple Music 24bit/192kHz 高解析度无损流媒体音频网络优化全解</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              解决海外 Apple ID 登录 Apple Music 后封面不加载、歌词不同步与大文件音频缓冲慢的问题。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./apple-music-lossless-proxy.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                流媒体
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">7 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./abema-tv-japan-geoblocking.html">Abema TV 赛事与动漫直播解锁：突破日本最严海外 IP 封锁实战</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              剖析 Abema 针对非日本本地住宅 IP 的高频封锁机制，推荐具备真实日本家庭落地的高端服务商。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./abema-tv-japan-geoblocking.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                规则调优
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">8 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./clash-rules-guide.html">Clash分流规则详解：实现国内秒开与海外智能加速</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              教你如何配置 Clash 的 Rule-Providers 与策略组，实现国内应用直连、海外常用网站走代理、局域网设备互通的最优分流体验。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./clash-rules-guide.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                规则调优
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./geoip-geosite-database-update.html">GeoIP2 与 GeoSite 数据库原理解密：让客户端分流拥有最强大脑</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              介绍 MaxMind 与 Loyalsoldier 社区规则数据库的差异，教你如何定期自动更新本地 IP 库避免分流误判。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./geoip-geosite-database-update.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                规则调优
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">7 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./fake-ip-vs-redir-host.html">Fake-IP 与 Redir-Host 模式全方位对比：终结 DNS 污染与解析延迟的终极选择</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              深入剖析 Fake-IP 为何能实现 0 延迟虚拟 IP 立即返回，以及特定内网穿透环境下的排错方案。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./fake-ip-vs-redir-host.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                规则调优
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./subconverter-risks-local-deploy.html">订阅转换安全警示：为什么你不该把包含 Token 的机场链接丢给第三方公网转换站</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              揭露部分免费在线转换平台偷偷抓取用户节点作为后备代理的黑产行为，指导 Docker 本地自建订阅转换工具。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./subconverter-risks-local-deploy.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                规则调优
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./mixed-port-lan-sharing.html">家庭网络共享：开启 Clash 局域网连接，让电视、平板与测试机全网加速</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              手把手教你配置 <code>allow-lan: true</code> 与指定监听网卡 IP，安全共享代理给家庭内部设备。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./mixed-port-lan-sharing.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                规则调优
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./clash-yaml-syntax-errors-fix.html">Clash 配置文件常见 YAML 语法错误速查：五分钟自愈各类启动报错</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              总结 YAML 格式的严苛规范：Tab 制表符禁用、键值对冒号后必加空格、多行字符串折叠符号深度排错手册。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./clash-yaml-syntax-errors-fix.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                规则调优
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">8 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./custom-routing-for-domestic-apps.html">国内应用直连规则强化：防止微信、支付宝、网银及外卖 App 走代理导致风控</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              编写专属于国内金融与即时通讯软件的白名单策略，确保日常使用不消耗机场流量、不出验证码。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./custom-routing-for-domestic-apps.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                规则调优
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">8 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./adguard-home-clash-dns-integration.html">AdGuard Home + Clash 黄金搭档：全屋网络硬件级拦截广告与智能分流实战</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              教你将 AdGuard Home 作为第一层 DNS 防火墙剔除广告追踪，再将清洗后的请求交给 Clash 分流转发。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./adguard-home-clash-dns-integration.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                规则调优
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./clash-verge-memory-leak-fix.html">Clash Verge 性能调优：告别内存飙升，保持后台轻量稳定运行</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              关闭不必要的日志追踪级别、开启内核垃圾回收优化，让轻薄本后台挂机一整周也只占数十兆内存。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./clash-verge-memory-leak-fix.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                规则调优
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./fallback-vs-urltest-policy.html">Clash 策略组全解析：Fallback、Url-Test、Load-Balance 实操场景与编排心法</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              详细对比故障回退（Fallback）与自动优选（Url-test）对网络稳定性的不同影响，告别频繁切节点导致的断流。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./fallback-vs-urltest-policy.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                规则调优
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./proxy-provider-auto-update-cron.html">自动化运维：用 Proxy-Provider 将多个机场订阅解耦并实现定时静默更新</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              教你使用现代 Clash Meta 规范的 <code>proxy-providers</code>，即使添加或更新 10 家机场也无需重启客户端。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./proxy-provider-auto-update-cron.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                规则调优
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">7 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./clash-windows-startup-delay-fix.html">解决开机自启争抢网卡痛点：Windows 启动后网络自动平滑接管方案</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              通过配置服务依赖（Dependency on NlaSvc），确保 Windows 网卡成功获取 IP 后再启动代理内核，告别开机小黄叹号。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./clash-windows-startup-delay-fix.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                规则调优
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./mobile-battery-optimization-proxy.html">移动端电量优化宝典：关闭无效探针与高频测速，让手机待机依然持久</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              指导用户调大测速间隔、关闭无意义的后台长轮询，大幅减少移动端无线电基带的唤醒耗电。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./mobile-battery-optimization-proxy.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                规则调优
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">8 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./singbox-json-configuration-manual.html">Sing-box JSON 配置从零入门：手把手看懂 Inbounds、Outbounds 与 Route 规则</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              深入剖析 Sing-box 清晰优雅的 JSON 语法体系，让想转战新核心的用户轻松掌握规则编写技巧。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./singbox-json-configuration-manual.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                安全隐私
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./dns-leak-protection.html">科学上网隐私保护：防止DNS泄漏与真实IP外泄全指南</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              解析科学上网过程中的 DNS 污染与 DNS 泄漏风险，指导用户如何通过正确配置 DoH/DoT 与屏蔽浏览器 WebRTC 避免真实地理位置暴露。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./dns-leak-protection.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                安全隐私
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">7 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./webrtc-ip-leak-test-disable.html">WebRTC 漏洞实测与防御：五分钟教你封堵浏览器真实 IP 泄露后门</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              演示浏览器 WebRTC STUN 请求如何绕过系统代理直接暴露家庭公网真实 IP，提供 Chrome 与 Firefox 的禁用插件配置。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./webrtc-ip-leak-test-disable.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                安全隐私
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">8 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./os-telemetry-proxy-bypass.html">操作系统后台遥测与隐私诊断：避免系统级通信干扰日常分流体验</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              分析微软诊断数据与苹果推送服务（APNs）在代理环境下的通信路径，合理设置直连规则提升稳定性。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./os-telemetry-proxy-bypass.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                安全隐私
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">7 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./public-wifi-security-with-proxy.html">公共 Wi-Fi 防黑宝典：在咖啡厅与机场用加密代理筑起铜墙铁壁</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              演示公共开放 Wi-Fi 下黑客利用 ARP 欺骗和 DNS 劫持窃听流量的原理，讲解 TLS 加密代理的绝对防护效果。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./public-wifi-security-with-proxy.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                安全隐私
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./https-mitm-certificate-sniffing.html">MitM 中间人解密风险全解：为什么不要随意在设备上信任未知的根证书</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              警告用户警惕部分要求强制安装私有根证书的所谓“加速器”，剖析安装根证书后网银与私密流量被完全解密的致命风险。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./https-mitm-certificate-sniffing.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                安全隐私
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./browser-fingerprinting-isolation.html">超越 IP 的跟踪：揭秘浏览器指纹识别机制与多环境防关联策略</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              解答为什么换了海外节点依然被精准识别出身份，教你利用指纹浏览器或无痕模式实现深度环境隔离。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./browser-fingerprinting-isolation.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                安全隐私
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">7 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./is-airport-traffic-visible-to-isp.html">运营商能看到什么？从数据包抓包看代理加密协议的真实防护边界</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              用 Wireshark 抓包数据解释：运营商只能看到你连接了国内某台入口服务器的 IP 和产生的数据流大小，但绝无法解密具体的网页内容与密码。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./is-airport-traffic-visible-to-isp.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                安全隐私
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">7 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./legal-boundaries-of-browsing.html">文明上网与合规自律：遵守法律法规，坚守网络安全红线底线</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              系统阐述技术中立原则，强调合法查阅学术资料与技术文献，坚决抵制任何违法犯罪违规行为。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./legal-boundaries-of-browsing.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                安全隐私
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./two-factor-auth-for-airports.html">账户安全加固：使用 Google Authenticator / 1Password 保护你的机场资产</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              针对黑客对各大机场用户名单进行撞库并倒卖订阅流量的现象，手把手教你开启 TOTP 动态验证码防护。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./two-factor-auth-for-airports.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                安全隐私
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./email-aliases-for-registration.html">隐私防护进阶：利用 SimpleLogin 或 iCloud 隐藏邮件地址保护个人信息</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              教用户在注册第三方线上网络服务时使用邮箱别名，彻底阻断服务商潜在泄露数据库对真实身份的关联追踪。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./email-aliases-for-registration.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                安全隐私
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">5 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./local-port-hijacking-malware.html">本地安全排查：防范流氓软件与广告脚本盗用本地代理端口</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              教你使用 <code>netstat -ano</code> 查看本地端口占用情况，设置绑定认证密码防止局域网其他未经授权的设备偷跑流量。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./local-port-hijacking-malware.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                安全隐私
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./kill-switch-proxy-clients.html">Kill-Switch 机制解析：当代理异常断开时如何毫秒级切断外网连接</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              针对对 IP 连续性有严苛要求的跨境金融与外贸从业者，指导配置当代理崩溃时自动阻止非代理直连的安全机制。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./kill-switch-proxy-clients.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                安全隐私
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">6 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./wireshark-packet-capture-proxy.html">网络极客实战：手把手教你抓包分析 Trojan 与 VLESS 数据包结构</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              直观展示正常上网数据包与经过代理加密后的数据包特征差异，从实操中深刻理解现代加密通信的坚不可摧。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./wireshark-packet-capture-proxy.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+          <div class="airport-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; font-weight:700; color:var(--color-text-secondary);">
+                安全隐私
+              </span>
+              <span style="font-size:0.75rem; color:var(--color-text-muted);">8 分钟</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem; line-height:1.4;">
+              <a href="./zero-trust-network-vs-proxy.html">从传统代理到零信任安全：现代企业远程访问架构的演进启示</a>
+            </h3>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary); margin:0.5rem 0 1rem; line-height:1.6;">
+              对比基于“持续验证、永不信任”的 ZTNA 架构与普通外网代理，探讨网络通信安全技术的未来演进之路。
+            </p>
+            <div style="margin-top:auto;">
+              <a href="./zero-trust-network-vs-proxy.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.4rem 0.8rem;">阅读全文 →</a>
+            </div>
+          </div>
+        
+      </div>
+    </div>
+  
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>ClashHub 资讯网</h4>
+          <p style="font-size:0.85rem; line-height:1.6; margin-bottom:1rem;">
+            面向国内用户的专业科学上网机场节点评测与资讯知识库。坚持客观严谨的测评体系，不夸大宣传，不推荐无保障的黑产小作坊，助力每一位用户选到称心如意的平价梯子与稳定专线。
+          </p>
+          <p style="font-size:0.8rem; color:#64748b;">
+            主攻关键词：机场推荐 · 机场节点 · 性价比机场 · 梯子推荐 · vpn · vpn机场 · vpn节点 · vpn推荐
+          </p>
+        </div>
+        
+        <div class="footer-col">
+          <h4>核心推荐</h4>
+          <ul class="footer-links">
+            <li><a href="../recommend/budget.html">低预算平价机场</a></li>
+            <li><a href="../recommend/premium.html">高端企业级专线</a></li>
+            <li><a href="../recommend/beginner.html">新手小白无门槛</a></li>
+            <li><a href="../recommend/stable.html">稳定防断连梯子</a></li>
+            <li><a href="../recommend/ai.html">ChatGPT/Claude专线</a></li>
+            <li><a href="../recommend/streaming.html">4K流媒体超清解锁</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>工具与教程</h4>
+          <ul class="footer-links">
+            <li><a href="../compare/index.html">机场横向对比工具</a></li>
+            <li><a href="../ranking/overall.html">综合评测排行榜</a></li>
+            <li><a href="../ranking/value.html">性价比每GB榜单</a></li>
+            <li><a href="../guides/windows.html">Windows客户端指南</a></li>
+            <li><a href="../guides/android.html">Android手机端教程</a></li>
+            <li><a href="../guides/ios.html">iOS小火箭Shadowrocket</a></li>
+            <li><a href="../guides/macos.html">macOS电脑端配置</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>网站声明与政策</h4>
+          <ul class="footer-links">
+            <li><a href="../about/index.html">关于我们</a></li>
+            <li><a href="../editorial-policy/index.html">编辑评测政策</a></li>
+            <li><a href="../disclaimer/index.html">免责声明</a></li>
+            <li><a href="../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../contact/index.html">联系与合作</a></li>
+            <li><a href="../sitemap.xml">站点地图 (Sitemap)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="disclosure-notice">
+          <strong>推广收益披露：</strong>本站部分服务可能包含推广推荐链接（Affiliate Links）。当您通过本站链接购买服务时，本站可能会获得少量佣金，但绝不会增加您的实际购买成本。所有评测内容严格基于客观网络参数和实际使用体验，绝不因商业利益调整排名依据。
+        </p>
+        <p>© 2026 ClashHub.blog 版权所有 · 本站仅做计算机网络技术与跨国通信知识科普交流</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quantumult X (圈X) 完整入门教程 - 规则分流与策略组详解 - ClashHub</title>
+  <meta name="description" content="硬核代理工具圈X (QX) 新手从零上手手册，详解分流规则集 (Rule-Providers)、HTTP 重写 (Rewrite) 与 MitM 证书安装。">
+  <link rel="canonical" href="https://clashhub.blog/guides/quantumult-x-guide.html">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph / Bing Social -->
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Quantumult X (圈X) 完整入门教程 - 规则分流与策略组详解 - ClashHub">
+  <meta property="og:description" content="硬核代理工具圈X (QX) 新手从零上手手册，详解分流规则集 (Rule-Providers)、HTTP 重写 (Rewrite) 与 MitM 证书安装。">
+  <meta property="og:url" content="https://clashhub.blog/guides/quantumult-x-guide.html">
+  <meta property="og:site_name" content="ClashHub 机场资讯网">
+  
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quantumult X (圈X) 完整入门教程 - 规则分流与策略组详解 - ClashHub">
+  <meta name="twitter:description" content="硬核代理工具圈X (QX) 新手从零上手手册，详解分流规则集 (Rule-Providers)、HTTP 重写 (Rewrite) 与 MitM 证书安装。">
+
+  <!-- 纯原生样式与脚本 (严格相对路径) -->
+  <link rel="stylesheet" href="../css/style.css">
+  <script defer src="../js/main.js"></script>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://clashhub.blog/#website",
+      "url": "https://clashhub.blog/",
+      "name": "ClashHub",
+      "description": "专业中文机场节点推荐、评测与梯子VPN选购指南门户",
+      "publisher": {
+        "@type": "Organization",
+        "name": "ClashHub Editorial Team",
+        "url": "https://clashhub.blog/"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="../index.html" class="brand-logo">
+          <span>ClashHub</span>
+          <span class="brand-badge">2026节点指南</span>
+        </a>
+        
+        <nav class="nav-desktop">
+          <a href="../index.html" class="nav-link ">首页</a>
+          <a href="../recommend/budget.html" class="nav-link ">机场推荐</a>
+          <a href="../ranking/overall.html" class="nav-link ">节点排行</a>
+          <a href="../compare/index.html" class="nav-link ">在线对比</a>
+          <a href="../guides/index.html" class="nav-link active">配置教程</a>
+          <a href="../blog/index.html" class="nav-link ">行业干货</a>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <a href="../recommend/stable.html" class="nav-cta">防断连专线</a>
+        <button class="mobile-toggle" aria-expanded="false" aria-label="展开导航菜单">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 移动端抽屉菜单 -->
+    <div class="mobile-menu">
+      <a href="../index.html" class="mobile-nav-link">网站首页</a>
+      <a href="../recommend/budget.html" class="mobile-nav-link">机场推荐专题</a>
+      <a href="../ranking/overall.html" class="mobile-nav-link">综合排行榜</a>
+      <a href="../compare/index.html" class="mobile-nav-link">机场在线横向对比</a>
+      <a href="../guides/index.html" class="mobile-nav-link">客户端配置教程大全 (30篇)</a>
+      <a href="../blog/index.html" class="mobile-nav-link">技术干货与避坑指南 (100篇)</a>
+      <a href="../glossary/iepl-line.html" class="mobile-nav-link">技术词汇百科</a>
+      <a href="../about/index.html" class="mobile-nav-link">关于我们与评测标准</a>
+    </div>
+  </header>
+
+  <!-- 主要页面内容 -->
+  <main>
+    
+      <div class="container article-container" style="padding-top:2rem;">
+        <nav class="breadcrumbs">
+          <a href="../index.html">首页</a> &gt; 
+          <a href="./index.html">教程中心</a> &gt; 
+          <span>Quantumult X (圈X) 完整入门教程：规则分流、重写与策略组实战</span>
+        </nav>
+        
+        <header class="article-header">
+          <h1 class="article-title">Quantumult X (圈X) 完整入门教程：规则分流、重写与策略组实战</h1>
+          <div class="article-meta">
+            <span>最后修订：2026-03-20</span>
+            <span>阅读时长：约 8 分钟</span>
+            <span>适用平台：iOS</span>
+          </div>
+        </header>
+
+        <div class="content-body">
+          <p class="quick-answer">硬核代理工具圈X (QX) 新手从零上手手册，详解分流规则集 (Rule-Providers)、HTTP 重写 (Rewrite) 与 MitM 证书安装。</p>
+          
+      <h2>一、为什么很多硬核玩家钟爱圈X？</h2>
+      <p>Quantumult X 提供了极度精细的请求重写（Rewrite）、脚本自定义与策略组编排能力，是 iOS 生态下实现精细化流量控制的终极武器之一。</p>
+      <h2>二、配置文件与远程资源更新</h2>
+      <p>在圈X右下角风车菜单中找到「配置文件」→「下载」，填入预置规则模版地址；然后在「分流」中开启自动更新，轻松实现国内直连、海外智能分流。</p>
+    
+
+          <h2>推荐搭配使用的稳定机场</h2>
+          <p>好的客户端必须配合稳定高速的节点才能发挥威力。以下为本站实测兼容性最佳的品牌：</p>
+          <ul>
+            <li><a href="../review/breezenet.html">微风网络 Breezenet</a> - 优质 IEPL 专线，全客户端自动适配</li>
+            <li><a href="../review/feimaoyun.html">飞猫云</a> - 平价大流量，一键导入支持完善</li>
+            <li><a href="../review/feiv.html">飞V</a> - ¥4.9起步，备用不限时套餐首选</li>
+            <li><a href="../ranking/overall.html">查看完整全网14大机场天梯排行榜 →</a></li>
+          </ul>
+
+          <div style="margin-top:2.5rem; text-align:center;">
+            <a href="./index.html" class="btn btn-secondary">← 返回全平台教程中心目录</a>
+          </div>
+        </div>
+      </div>
+    
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>ClashHub 资讯网</h4>
+          <p style="font-size:0.85rem; line-height:1.6; margin-bottom:1rem;">
+            面向国内用户的专业科学上网机场节点评测与资讯知识库。坚持客观严谨的测评体系，不夸大宣传，不推荐无保障的黑产小作坊，助力每一位用户选到称心如意的平价梯子与稳定专线。
+          </p>
+          <p style="font-size:0.8rem; color:#64748b;">
+            主攻关键词：机场推荐 · 机场节点 · 性价比机场 · 梯子推荐 · vpn · vpn机场 · vpn节点 · vpn推荐
+          </p>
+        </div>
+        
+        <div class="footer-col">
+          <h4>核心推荐</h4>
+          <ul class="footer-links">
+            <li><a href="../recommend/budget.html">低预算平价机场</a></li>
+            <li><a href="../recommend/premium.html">高端企业级专线</a></li>
+            <li><a href="../recommend/beginner.html">新手小白无门槛</a></li>
+            <li><a href="../recommend/stable.html">稳定防断连梯子</a></li>
+            <li><a href="../recommend/ai.html">ChatGPT/Claude专线</a></li>
+            <li><a href="../recommend/streaming.html">4K流媒体超清解锁</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>工具与教程</h4>
+          <ul class="footer-links">
+            <li><a href="../compare/index.html">机场横向对比工具</a></li>
+            <li><a href="../ranking/overall.html">综合评测排行榜</a></li>
+            <li><a href="../ranking/value.html">性价比每GB榜单</a></li>
+            <li><a href="../guides/windows.html">Windows客户端指南</a></li>
+            <li><a href="../guides/android.html">Android手机端教程</a></li>
+            <li><a href="../guides/ios.html">iOS小火箭Shadowrocket</a></li>
+            <li><a href="../guides/macos.html">macOS电脑端配置</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>网站声明与政策</h4>
+          <ul class="footer-links">
+            <li><a href="../about/index.html">关于我们</a></li>
+            <li><a href="../editorial-policy/index.html">编辑评测政策</a></li>
+            <li><a href="../disclaimer/index.html">免责声明</a></li>
+            <li><a href="../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../contact/index.html">联系与合作</a></li>
+            <li><a href="../sitemap.xml">站点地图 (Sitemap)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="disclosure-notice">
+          <strong>推广收益披露：</strong>本站部分服务可能包含推广推荐链接（Affiliate Links）。当您通过本站链接购买服务时，本站可能会获得少量佣金，但绝不会增加您的实际购买成本。所有评测内容严格基于客观网络参数和实际使用体验，绝不因商业利益调整排名依据。
+        </p>
+        <p>© 2026 ClashHub.blog 版权所有 · 本站仅做计算机网络技术与跨国通信知识科普交流</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

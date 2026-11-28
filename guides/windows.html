@@ -61,8 +61,8 @@
           <a href="../recommend/budget.html" class="nav-link ">机场推荐</a>
           <a href="../ranking/overall.html" class="nav-link ">节点排行</a>
           <a href="../compare/index.html" class="nav-link ">在线对比</a>
-          <a href="../guides/windows.html" class="nav-link active">配置教程</a>
-          <a href="../blog/prevent-exit-scam.html" class="nav-link ">行业干货</a>
+          <a href="../guides/index.html" class="nav-link active">配置教程</a>
+          <a href="../blog/index.html" class="nav-link ">行业干货</a>
         </nav>
       </div>
 
@@ -84,8 +84,8 @@
       <a href="../recommend/budget.html" class="mobile-nav-link">机场推荐专题</a>
       <a href="../ranking/overall.html" class="mobile-nav-link">综合排行榜</a>
       <a href="../compare/index.html" class="mobile-nav-link">机场在线横向对比</a>
-      <a href="../guides/windows.html" class="mobile-nav-link">客户端配置教程</a>
-      <a href="../blog/prevent-exit-scam.html" class="mobile-nav-link">博客与避坑经验</a>
+      <a href="../guides/index.html" class="mobile-nav-link">客户端配置教程大全 (30篇)</a>
+      <a href="../blog/index.html" class="mobile-nav-link">技术干货与避坑指南 (100篇)</a>
       <a href="../glossary/iepl-line.html" class="mobile-nav-link">技术词汇百科</a>
       <a href="../about/index.html" class="mobile-nav-link">关于我们与评测标准</a>
     </div>
@@ -97,7 +97,7 @@
       <div class="container article-container" style="padding-top:2rem;">
         <nav class="breadcrumbs">
           <a href="../index.html">首页</a> &gt; 
-          <a href="./windows.html">配置教程</a> &gt; 
+          <a href="./index.html">教程中心</a> &gt; 
           <span>Windows平台客户端配置机场节点与订阅教程</span>
         </nav>
         
@@ -106,38 +106,47 @@
           <div class="article-meta">
             <span>最后修订：2026-03-20</span>
             <span>阅读时长：约 5 分钟</span>
-            <span>类别：新手保姆级图文指南</span>
+            <span>适用平台：Windows</span>
           </div>
         </header>
 
         <div class="content-body">
           <p class="quick-answer">专为 Windows 10/11 用户定制的科学上网配置指南，全面讲解 Clash Verge Rev 与 v2rayN 客户端下载、订阅导入、系统代理与开机自启动设置。</p>
           
-        <h2>一、推荐客户端选型</h2>
-        <p>在 Windows 环境下，目前主流且维护活跃的客户端主要有：</p>
-        <ul>
-          <li><strong>Clash Verge Rev（强烈推荐）：</strong>基于 Tauri 构建，内存占用极低，界面现代简洁，支持内核自动切换，适合大部分日常办公与视频用户。</li>
-          <li><strong>v2rayN：</strong>老牌经典客户端，支持 Xray 核心、VLESS Reality 协议，对高级协议调试极具优势。</li>
-        </ul>
-
-        <h2>二、Clash Verge Rev 保姆级配置步骤</h2>
-        <ol>
-          <li>从官方 GitHub Release 页面下载最新安装包（选择 <code>x64-setup.exe</code>）。</li>
-          <li>安装并启动软件，进入左侧 <strong>「订阅 (Profiles)」</strong> 选项卡。</li>
-          <li>登录你在本站推荐购买的机场后台，点击「复制 Clash 订阅链接」。</li>
-          <li>将链接粘贴到 Clash Verge 顶部的输入框中，点击「导入 (Import)」。</li>
-          <li>右键点击已下载的订阅配置文件，选择「使用 (Use)」。</li>
-          <li>返回「设置 (Settings)」界面，将 <strong>「系统代理 (System Proxy)」</strong> 开关打开即可畅享网络。</li>
-        </ol>
-      
+      <h2>一、Windows 平台主流客户端选型</h2>
+      <p>在 Windows 环境下，目前主流且维护活跃的客户端主要有：</p>
+      <ul>
+        <li><strong>Clash Verge Rev（强烈推荐）：</strong>基于 Tauri 构建，内存占用极低，界面现代简洁，支持内核自动切换，适合大部分日常办公与视频用户。</li>
+        <li><strong>v2rayN：</strong>老牌经典客户端，支持 Xray 核心、VLESS Reality 协议，对高级协议调试极具优势。</li>
+      </ul>
+      <h2>二、Clash Verge Rev 保姆级配置步骤</h2>
+      <ol>
+        <li>从官方 GitHub Release 页面下载最新安装包（选择 <code>x64-setup.exe</code>）。</li>
+        <li>安装并启动软件，进入左侧 <strong>「订阅 (Profiles)」</strong> 选项卡。</li>
+        <li>登录你在本站推荐购买的机场后台，点击「复制 Clash 订阅链接」。</li>
+        <li>将链接粘贴到 Clash Verge 顶部的输入框中，点击「导入 (Import)」。</li>
+        <li>右键点击已下载的订阅配置文件，选择「使用 (Use)」。</li>
+        <li>返回「设置 (Settings)」界面，将 <strong>「系统代理 (System Proxy)」</strong> 开关打开即可畅享网络。</li>
+      </ol>
+      <h2>三、常见故障与排错指南</h2>
+      <div class="callout callout-warning">
+        <strong>问题 1：打开系统代理后所有网页都打不开？</strong><br>
+        排查建议：检查系统时间是否精准同步。代理协议要求本地时间与服务器误差在 60 秒以内；另外检查是否有其他杀毒软件劫持了 127.0.0.1 本地端口。
+      </div>
+    
 
           <h2>推荐搭配使用的稳定机场</h2>
           <p>好的客户端必须配合稳定高速的节点才能发挥威力。以下为本站实测兼容性最佳的品牌：</p>
           <ul>
             <li><a href="../review/breezenet.html">微风网络 Breezenet</a> - 优质 IEPL 专线，全客户端自动适配</li>
             <li><a href="../review/feimaoyun.html">飞猫云</a> - 平价大流量，一键导入支持完善</li>
+            <li><a href="../review/feiv.html">飞V</a> - ¥4.9起步，备用不限时套餐首选</li>
             <li><a href="../ranking/overall.html">查看完整全网14大机场天梯排行榜 →</a></li>
           </ul>
+
+          <div style="margin-top:2.5rem; text-align:center;">
+            <a href="./index.html" class="btn btn-secondary">← 返回全平台教程中心目录</a>
+          </div>
         </div>
       </div>
     
