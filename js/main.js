@@ -121,53 +121,83 @@ function initCompareTool() {
   var rawData = window.AIRPORT_DATA || [];
   if (!rawData.length) return;
 
-  var selectedSlugs = ["breezenet", "yinxingren", "feiv", "lingmao"]; // 默认对比代表性品牌
+  var selectedSlugs = ["breezenet", "yinxingren", "feiv", "feimaoyun"]; // 默认对比4家
 
   function render() {
     var tableContainer = document.getElementById("compare-table-area");
 
     if (selectContainer) {
-      var html = '<div class="compare-pills">';
-      selectedSlugs.forEach(function (slug) {
-        var ap = rawData.find(function (item) { return item.slug === slug; });
-        if (ap) {
-          html += '<span class="compare-pill">' + ap.name +
-                  ' <button type="button" data-remove="' + slug + '" title="移除此项">✕</button></span>';
-        }
+      var html = '<div class="compare-selector-box">';
+      
+      // 头部说明与快捷按钮
+      html += '<div class="compare-selector-header">';
+      html += '<span class="selector-title">点击下方任意机场标签可自由增减对比（已选 <strong>' + selectedSlugs.length + '</strong> / 4 家）：</span>';
+      html += '<div class="selector-actions">';
+      html += '<button type="button" class="btn-pill-action" id="btn-reset-compare">重置推荐</button>';
+      html += '<button type="button" class="btn-pill-action" id="btn-clear-compare">清空重选</button>';
+      html += '</div>';
+      html += '</div>';
+
+      // 全部 14 个品牌平铺显示供用户直选
+      html += '<div class="brand-chips-grid">';
+      rawData.forEach(function (ap, i) {
+        var isSelected = selectedSlugs.indexOf(ap.slug) !== -1;
+        html += '<button type="button" class="brand-chip ' + (isSelected ? 'is-selected' : '') + '" data-slug="' + ap.slug + '" title="' + (isSelected ? '点击移出对比' : '点击加入对比') + '">';
+        html += '<span class="chip-rank">No.' + (i + 1) + '</span>';
+        html += '<span style="flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + ap.name + '</span>';
+        html += '<span class="chip-price">¥' + ap.startingPrice + '</span>';
+        html += '<span class="chip-action">' + (isSelected ? '✓' : '+') + '</span>';
+        html += '</button>';
       });
       html += '</div>';
 
-      if (selectedSlugs.length < 4) {
-        html += '<div style="margin-top:1rem; display:flex; gap:0.5rem; align-items:center;">';
-        html += '<select id="add-airport-select" class="btn btn-secondary" style="padding:0.4rem 0.8rem; font-size:0.9rem;">';
-        html += '<option value="">+ 添加对比机场 (最多4家)...</option>';
-        rawData.forEach(function (ap) {
-          if (selectedSlugs.indexOf(ap.slug) === -1) {
-            html += '<option value="' + ap.slug + '">' + ap.name + '</option>';
-          }
-        });
-        html += '</select></div>';
+      if (selectedSlugs.length === 4) {
+        html += '<div style="font-size:0.8rem; color:var(--color-text-secondary); background:var(--color-surface-alt); padding:0.4rem 0.75rem; border-radius:var(--radius-sm); border:1px solid var(--color-border); margin-top:0.5rem;">' +
+                '💡 提示：已达到最大对比上限（4家）。若要对比其他品牌，只需再次点击上方任意已选中的蓝色标签即可移出。</div>';
+      } else if (selectedSlugs.length === 0) {
+        html += '<div style="font-size:0.8rem; color:var(--color-danger); background:#fef2f2; padding:0.4rem 0.75rem; border-radius:var(--radius-sm); border:1px solid #fecaca; margin-top:0.5rem;">' +
+                '⚠️ 当前尚未选择任何机场，请点击上方品牌标签加入对比。</div>';
       }
+
+      html += '</div>';
       selectContainer.innerHTML = html;
 
-      // 绑定移除按钮
-      var removeBtns = selectContainer.querySelectorAll("button[data-remove]");
-      removeBtns.forEach(function (btn) {
+      // 绑定标签点击交互
+      selectContainer.querySelectorAll(".brand-chip").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          var slugToRemove = this.getAttribute("data-remove");
-          selectedSlugs = selectedSlugs.filter(function (s) { return s !== slugToRemove; });
-          render();
+          var slug = this.getAttribute("data-slug");
+          var idx = selectedSlugs.indexOf(slug);
+          if (idx !== -1) {
+            // 已选中，点击移出
+            selectedSlugs.splice(idx, 1);
+            render();
+          } else {
+            // 未选中，点击加入
+            if (selectedSlugs.length >= 4) {
+              alert("对比栏位已满 (最多支持4家同屏对比)，请先点击移出一项已选品牌后再添加。");
+              return;
+            }
+            selectedSlugs.push(slug);
+            render();
+          }
         });
       });
 
-      // 绑定添加下拉框
-      var addSelect = document.getElementById("add-airport-select");
-      if (addSelect) {
-        addSelect.addEventListener("change", function () {
-          if (this.value) {
-            selectedSlugs.push(this.value);
-            render();
-          }
+      // 绑定重置按钮
+      var resetBtn = document.getElementById("btn-reset-compare");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          selectedSlugs = ["breezenet", "yinxingren", "feiv", "feimaoyun"];
+          render();
+        });
+      }
+
+      // 绑定清空按钮
+      var clearBtn = document.getElementById("btn-clear-compare");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
+          selectedSlugs = [];
+          render();
         });
       }
     }
