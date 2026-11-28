@@ -130,6 +130,24 @@ a:hover {
   height: 4.25rem;
 }
 
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .header-right .nav-cta {
+    display: none;
+  }
+}
+
 .brand-logo {
   display: flex;
   align-items: center;

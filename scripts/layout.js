@@ -82,28 +82,32 @@ ${JSON.stringify(defaultSchema, null, 2)}
   <!-- 顶部导航栏 -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="${relPrefix}index.html" class="brand-logo">
-        <span>ClashHub</span>
-        <span class="brand-badge">2026节点指南</span>
-      </a>
-      
-      <nav class="nav-desktop">
-        <a href="${relPrefix}index.html" class="nav-link ${activeNav === 'home' ? 'active' : ''}">首页</a>
-        <a href="${relPrefix}recommend/budget.html" class="nav-link ${activeNav === 'recommend' ? 'active' : ''}">机场推荐</a>
-        <a href="${relPrefix}ranking/overall.html" class="nav-link ${activeNav === 'ranking' ? 'active' : ''}">节点排行</a>
-        <a href="${relPrefix}compare/index.html" class="nav-link ${activeNav === 'compare' ? 'active' : ''}">在线对比</a>
-        <a href="${relPrefix}guides/windows.html" class="nav-link ${activeNav === 'guides' ? 'active' : ''}">配置教程</a>
-        <a href="${relPrefix}blog/prevent-exit-scam.html" class="nav-link ${activeNav === 'blog' ? 'active' : ''}">行业干货</a>
-        <a href="${relPrefix}recommend/stable.html" class="nav-cta">防断连专线</a>
-      </nav>
+      <div class="header-left">
+        <a href="${relPrefix}index.html" class="brand-logo">
+          <span>ClashHub</span>
+          <span class="brand-badge">2026节点指南</span>
+        </a>
+        
+        <nav class="nav-desktop">
+          <a href="${relPrefix}index.html" class="nav-link ${activeNav === 'home' ? 'active' : ''}">首页</a>
+          <a href="${relPrefix}recommend/budget.html" class="nav-link ${activeNav === 'recommend' ? 'active' : ''}">机场推荐</a>
+          <a href="${relPrefix}ranking/overall.html" class="nav-link ${activeNav === 'ranking' ? 'active' : ''}">节点排行</a>
+          <a href="${relPrefix}compare/index.html" class="nav-link ${activeNav === 'compare' ? 'active' : ''}">在线对比</a>
+          <a href="${relPrefix}guides/windows.html" class="nav-link ${activeNav === 'guides' ? 'active' : ''}">配置教程</a>
+          <a href="${relPrefix}blog/prevent-exit-scam.html" class="nav-link ${activeNav === 'blog' ? 'active' : ''}">行业干货</a>
+        </nav>
+      </div>
 
-      <button class="mobile-toggle" aria-expanded="false" aria-label="展开导航菜单">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
+      <div class="header-right">
+        <a href="${relPrefix}recommend/stable.html" class="nav-cta">防断连专线</a>
+        <button class="mobile-toggle" aria-expanded="false" aria-label="展开导航菜单">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
     </div>
 
     <!-- 移动端抽屉菜单 -->
