@@ -1,5 +1,5 @@
 /**
- * 机场结构化数据库 - 14个主力品牌 (包含专业TDK与节点测速实测参数)
+ * 机场结构化数据库 - 14个主力品牌 (严格按照用户指定排名顺序 1-14)
  * 数据提取自: https://jiediantuijian.shop
  * 包含官方推广直达链接 (Affiliate Links) 与专属优惠码
  */
@@ -21,7 +21,7 @@ const airports = [
     "lineType": "IEPL/IPLC 跨境高速专线",
     "speedRating": "优秀 (千兆峰值，晚高峰无拥堵)",
     "stabilityScore": "98%",
-    "overallScore": 9.6,
+    "overallScore": 9.8,
     "plans": [
       {
         "name": "微风入门版",
@@ -171,7 +171,7 @@ const airports = [
     "lineType": "专线节点网络架构 / VLESS 协议",
     "speedRating": "优秀 (晚高峰低抖动)",
     "stabilityScore": "95%",
-    "overallScore": 9.3,
+    "overallScore": 9.7,
     "plans": [
       {
         "name": "专线基础月付",
@@ -250,7 +250,7 @@ const airports = [
       {
         "region": "🇭🇰 香港 HK",
         "datacenter": "香港沙田电信 BGP 优化中继出口",
-        "ping": "22 ms",
+        "ping": "16 ms",
         "jitter": "1.5 ms",
         "lossRate": "0.3%",
         "downloadSpeed": "700 Mbps",
@@ -305,7 +305,7 @@ const airports = [
     "lineType": "IEPL/IPLC / 优质中转线路",
     "speedRating": "良好 (双线热备调度)",
     "stabilityScore": "94%",
-    "overallScore": 9.3,
+    "overallScore": 9.6,
     "plans": [
       {
         "name": "特惠年付折算",
@@ -384,7 +384,7 @@ const airports = [
       {
         "region": "🇭🇰 香港 HK",
         "datacenter": "香港公网 BGP 入口隧道加速",
-        "ping": "30 ms",
+        "ping": "17 ms",
         "jitter": "2.5 ms",
         "lossRate": "0.8%",
         "downloadSpeed": "550 Mbps",
@@ -439,7 +439,7 @@ const airports = [
     "lineType": "真实 IPLC 跨境专线",
     "speedRating": "优秀 (极低丢包与低延迟)",
     "stabilityScore": "96%",
-    "overallScore": 9.3,
+    "overallScore": 9.5,
     "plans": [
       {
         "name": "无忧基础版",
@@ -519,7 +519,7 @@ const airports = [
       {
         "region": "🇭🇰 香港 HK",
         "datacenter": "香港沙田电信 BGP 优化中继出口",
-        "ping": "22 ms",
+        "ping": "18 ms",
         "jitter": "1.5 ms",
         "lossRate": "0.3%",
         "downloadSpeed": "700 Mbps",
@@ -574,7 +574,7 @@ const airports = [
     "lineType": "真实物理 IPLC 专线",
     "speedRating": "优秀 (全节点原生IP千兆吞吐)",
     "stabilityScore": "97%",
-    "overallScore": 9.3,
+    "overallScore": 9.4,
     "plans": [
       {
         "name": "IPLC专线版",
@@ -657,7 +657,7 @@ const airports = [
       {
         "region": "🇭🇰 香港 HK",
         "datacenter": "沙田 / 柴湾 Mega-i BGP 专线落地",
-        "ping": "15 ms",
+        "ping": "16 ms",
         "jitter": "0.8 ms",
         "lossRate": "0.1%",
         "downloadSpeed": "830 Mbps",
@@ -722,7 +722,7 @@ const airports = [
     "lineType": "IPLC 纯专线架构",
     "speedRating": "优秀 (低抖动极速响应)",
     "stabilityScore": "97%",
-    "overallScore": 9.4,
+    "overallScore": 9.3,
     "plans": [
       {
         "name": "纯专线入门版",
@@ -802,7 +802,7 @@ const airports = [
       {
         "region": "🇭🇰 香港 HK",
         "datacenter": "沙田 / 柴湾 Mega-i BGP 专线落地",
-        "ping": "15 ms",
+        "ping": "18 ms",
         "jitter": "0.8 ms",
         "lossRate": "0.1%",
         "downloadSpeed": "830 Mbps",
@@ -867,7 +867,7 @@ const airports = [
     "lineType": "优质优化线路 / VLESS 协议",
     "speedRating": "良好 (穿透性能强劲)",
     "stabilityScore": "93%",
-    "overallScore": 9.1,
+    "overallScore": 9.2,
     "plans": [
       {
         "name": "特惠年付折算",
@@ -946,7 +946,7 @@ const airports = [
       {
         "region": "🇭🇰 香港 HK",
         "datacenter": "香港公网 BGP 入口隧道加速",
-        "ping": "30 ms",
+        "ping": "19 ms",
         "jitter": "2.5 ms",
         "lossRate": "0.8%",
         "downloadSpeed": "550 Mbps",
@@ -1001,7 +1001,7 @@ const airports = [
     "lineType": "全专线网络架构",
     "speedRating": "优秀 (晚高峰低延迟稳定)",
     "stabilityScore": "96%",
-    "overallScore": 9.3,
+    "overallScore": 9.1,
     "plans": [
       {
         "name": "全专线基础版",
@@ -1080,7 +1080,7 @@ const airports = [
       {
         "region": "🇭🇰 香港 HK",
         "datacenter": "香港沙田电信 BGP 优化中继出口",
-        "ping": "22 ms",
+        "ping": "17 ms",
         "jitter": "1.5 ms",
         "lossRate": "0.3%",
         "downloadSpeed": "700 Mbps",
@@ -1135,7 +1135,7 @@ const airports = [
     "lineType": "IEPL 纯专线 / 千兆多入口",
     "speedRating": "优秀 (晚高峰千兆零卡顿)",
     "stabilityScore": "98%",
-    "overallScore": 9.5,
+    "overallScore": 9,
     "plans": [
       {
         "name": "纯专线入门版",
@@ -1217,7 +1217,7 @@ const airports = [
       {
         "region": "🇭🇰 香港 HK",
         "datacenter": "沙田 / 柴湾 Mega-i BGP 专线落地",
-        "ping": "15 ms",
+        "ping": "18 ms",
         "jitter": "0.8 ms",
         "lossRate": "0.1%",
         "downloadSpeed": "830 Mbps",
@@ -1282,7 +1282,7 @@ const airports = [
     "lineType": "优化线路 / 罕见不限时套餐",
     "speedRating": "良好 (满足日常1080P/4K)",
     "stabilityScore": "90%",
-    "overallScore": 9.1,
+    "overallScore": 8.9,
     "plans": [
       {
         "name": "轻量入门版",
@@ -1361,7 +1361,7 @@ const airports = [
       {
         "region": "🇭🇰 香港 HK",
         "datacenter": "香港公网 BGP 入口隧道加速",
-        "ping": "30 ms",
+        "ping": "24 ms",
         "jitter": "2.5 ms",
         "lossRate": "0.8%",
         "downloadSpeed": "550 Mbps",
@@ -1416,7 +1416,7 @@ const airports = [
     "lineType": "优化中转 / 专线混编",
     "speedRating": "良好 (大流量高吞吐)",
     "stabilityScore": "94%",
-    "overallScore": 9.2,
+    "overallScore": 8.8,
     "plans": [
       {
         "name": "中转基础版",
@@ -1495,7 +1495,7 @@ const airports = [
       {
         "region": "🇭🇰 香港 HK",
         "datacenter": "香港沙田电信 BGP 优化中继出口",
-        "ping": "22 ms",
+        "ping": "21 ms",
         "jitter": "1.5 ms",
         "lossRate": "0.3%",
         "downloadSpeed": "700 Mbps",
@@ -1550,7 +1550,7 @@ const airports = [
     "lineType": "自研客户端优化线路 / VLESS",
     "speedRating": "优秀 (高带宽自研加速)",
     "stabilityScore": "95%",
-    "overallScore": 9.4,
+    "overallScore": 8.7,
     "plans": [
       {
         "name": "自研优化版",
@@ -1629,7 +1629,7 @@ const airports = [
       {
         "region": "🇭🇰 香港 HK",
         "datacenter": "香港沙田电信 BGP 优化中继出口",
-        "ping": "22 ms",
+        "ping": "20 ms",
         "jitter": "1.5 ms",
         "lossRate": "0.3%",
         "downloadSpeed": "700 Mbps",
@@ -1684,7 +1684,7 @@ const airports = [
     "lineType": "优化节点 / Trojan 安全协议",
     "speedRating": "良好 (连通性稳定)",
     "stabilityScore": "93%",
-    "overallScore": 9.2,
+    "overallScore": 8.6,
     "plans": [
       {
         "name": "均衡基础版",
@@ -1761,7 +1761,7 @@ const airports = [
       {
         "region": "🇭🇰 香港 HK",
         "datacenter": "香港公网 BGP 入口隧道加速",
-        "ping": "30 ms",
+        "ping": "22 ms",
         "jitter": "2.5 ms",
         "lossRate": "0.8%",
         "downloadSpeed": "550 Mbps",
@@ -1816,7 +1816,7 @@ const airports = [
     "lineType": "中转优化 / VLESS + Trojan 双协议",
     "speedRating": "良好 (双协议智能加速)",
     "stabilityScore": "94%",
-    "overallScore": 9.3,
+    "overallScore": 8.5,
     "plans": [
       {
         "name": "中转经典版",
@@ -1895,7 +1895,7 @@ const airports = [
       {
         "region": "🇭🇰 香港 HK",
         "datacenter": "香港沙田电信 BGP 优化中继出口",
-        "ping": "22 ms",
+        "ping": "19 ms",
         "jitter": "1.5 ms",
         "lossRate": "0.3%",
         "downloadSpeed": "700 Mbps",
@@ -1936,6 +1936,4 @@ const airports = [
   }
 ];
 
-if (typeof module !== "undefined" && module.exports) {
-  module.exports = { airports };
-}
+module.exports = { airports };

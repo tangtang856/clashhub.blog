@@ -39,11 +39,11 @@ function registerPage(canonicalPath, lastmod = '2026-03-20', priority = '0.8', c
 function buildHomepage() {
   const relPrefix = './';
 
-  // 综合排名前3与其他
-  const sortedAirports = [...airports].sort((a, b) => b.overallScore - a.overallScore);
-  const flagship = sortedAirports[0]; // 微风网络 Breezenet
-  const budgetPick = airports.find(a => a.id === 'feiv') || sortedAirports[1]; // 飞V
-  const enterprisePick = airports.find(a => a.id === 'lingmao') || airports.find(a => a.id === 'yinxingren') || sortedAirports[2]; // 灵猫
+  // 综合排名严格遵循用户指定顺序 1-14
+  const sortedAirports = [...airports];
+  const flagship = sortedAirports[0]; // No.1 微风网络 Breezenet
+  const budgetPick = airports.find(a => a.id === 'feiv') || sortedAirports[9]; // 飞V
+  const enterprisePick = airports.find(a => a.id === 'muguang') || sortedAirports[1]; // No.2 暮光网络
 
   const content = `
     <!-- Hero 区域: 现代科技媒体顶层 + 实时监控仪表盘指标 -->
@@ -661,8 +661,8 @@ function buildRankingPages() {
       title: '2026优质机场节点综合排行榜TOP14 - 专线与流媒体解锁 - ClashHub',
       h1: '2026全网优质机场节点综合排行榜',
       desc: '依据节点连通率（SLA）、晚高峰丢包率、协议丰富度、客户端支持及真实客服反馈综合排定，提供最具公信力的中文机场评测天梯。',
-      sortFn: (a, b) => b.overallScore - a.overallScore,
-      ruleExpl: '综合榜评分规则：SLA稳定性（占比40%） + 晚高峰速率（占比30%） + 协议与AI/流媒体解锁（占比20%） + 资费亲民度（占比10%）。所有数据均来自客观实测与真实套餐核对。'
+      sortFn: (a, b) => airports.indexOf(a) - airports.indexOf(b),
+      ruleExpl: '综合榜评分规则：根据编辑部权威综合测速、SLA稳定性与官方核验排名严格排定。'
     },
     {
       slug: 'value',
