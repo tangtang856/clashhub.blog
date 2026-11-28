@@ -884,12 +884,17 @@ a:hover {
   border-collapse: collapse;
   font-size: 0.9rem;
   text-align: left;
-  min-width: 650px;
+  min-width: 880px;
 }
 
 .data-table th, .data-table td {
   padding: 0.85rem 1rem;
   border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.data-table td .btn {
+  white-space: nowrap;
 }
 
 .data-table th {

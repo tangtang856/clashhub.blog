@@ -723,35 +723,35 @@ function buildRankingPages() {
             <table class="data-table">
               <thead>
                 <tr>
-                  <th style="width:50px;">名次</th>
-                  <th>机场名称</th>
-                  <th>起步价格</th>
-                  <th>折合每GB</th>
-                  <th>线路架构</th>
-                  <th>实测稳定性</th>
-                  <th>专属优惠</th>
-                  <th>操作</th>
+                  <th style="width:55px; text-align:center;">名次</th>
+                  <th style="min-width:200px;">机场名称</th>
+                  <th style="white-space:nowrap; min-width:115px;">起步价格</th>
+                  <th style="white-space:nowrap; min-width:95px;">折合每GB</th>
+                  <th style="min-width:150px;">线路架构</th>
+                  <th style="white-space:nowrap; text-align:center; min-width:95px;">实测稳定性</th>
+                  <th style="white-space:nowrap; text-align:center; min-width:115px;">专属优惠</th>
+                  <th style="white-space:nowrap; text-align:center; min-width:135px;">操作</th>
                 </tr>
               </thead>
               <tbody>
                 ${sorted.map((ap, i) => `
                   <tr>
-                    <td><span class="rank-badge ${i === 0 ? 'rank-1' : (i === 1 ? 'rank-2' : (i === 2 ? 'rank-3' : 'rank-other'))}">${i + 1}</span></td>
+                    <td style="text-align:center;"><span class="rank-badge ${i === 0 ? 'rank-1' : (i === 1 ? 'rank-2' : (i === 2 ? 'rank-3' : 'rank-other'))}">${i + 1}</span></td>
                     <td>
-                      <strong>${ap.name}</strong><br>
-                      <span style="font-size:0.8rem; color:var(--color-text-muted);">${ap.tagline}</span>
+                      <strong style="font-size:0.95rem;">${ap.name}</strong><br>
+                      <span style="font-size:0.8rem; color:var(--color-text-muted); line-height:1.4; display:inline-block; margin-top:2px;">${ap.tagline}</span>
                     </td>
-                    <td>¥${ap.startingPrice} / ${ap.billingCycle}</td>
-                    <td><strong style="color:var(--color-primary);">¥${ap.plans[0].pricePerGB}</strong></td>
+                    <td style="white-space:nowrap;"><strong>¥${ap.startingPrice}</strong> <span style="font-size:0.8rem; color:var(--color-text-muted);">/ ${ap.billingCycle}</span></td>
+                    <td style="white-space:nowrap;"><strong style="color:var(--color-primary);">¥${ap.plans[0].pricePerGB}</strong></td>
                     <td>${ap.lineType}</td>
-                    <td>${ap.stabilityScore}</td>
-                    <td>
-                      ${ap.coupon ? `<span style="font-size:0.75rem; color:var(--color-danger); background:var(--color-danger-bg); padding:2px 6px; border-radius:4px; font-weight:700;">券: ${ap.coupon}</span>` : '<span style="color:var(--color-text-muted); font-size:0.8rem;">直享</span>'}
+                    <td style="white-space:nowrap; text-align:center;"><strong style="color:var(--color-success);">${ap.stabilityScore}</strong></td>
+                    <td style="white-space:nowrap; text-align:center;">
+                      ${ap.coupon ? `<span style="font-size:0.75rem; color:#dc2626; background:#fee2e2; border:1px solid #fca5a5; padding:2px 8px; border-radius:4px; font-weight:700;">券: ${ap.coupon}</span>` : '<span style="color:var(--color-text-muted); font-size:0.8rem;">直享</span>'}
                     </td>
-                    <td>
-                      <div style="display:flex; gap:0.35rem;">
-                        <a href="${ap.affiliateUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary" style="padding:0.25rem 0.5rem; font-size:0.75rem;">直达 ↗</a>
-                        <a href="../review/${ap.slug}.html" class="btn btn-secondary" style="padding:0.25rem 0.5rem; font-size:0.75rem;">评测</a>
+                    <td style="white-space:nowrap; text-align:center;">
+                      <div style="display:inline-flex; gap:0.4rem; align-items:center; justify-content:center;">
+                        <a href="${ap.affiliateUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary" style="padding:0.35rem 0.65rem; font-size:0.8rem; font-weight:700; white-space:nowrap;">直达 ↗</a>
+                        <a href="../review/${ap.slug}.html" class="btn btn-secondary" style="padding:0.35rem 0.65rem; font-size:0.8rem; white-space:nowrap;">评测</a>
                       </div>
                     </td>
                   </tr>
@@ -890,11 +890,11 @@ function buildAirportAndReviewPages() {
                 ${ap.plans.map(p => `
                   <tr>
                     <td><strong>${p.name}</strong></td>
-                    <td>¥${p.price} / ${p.billing}</td>
-                    <td><strong>${p.traffic}</strong></td>
-                    <td>¥${p.pricePerGB}</td>
-                    <td>${p.speedLimit}</td>
-                    <td>${p.deviceLimit}</td>
+                    <td style="white-space:nowrap;">¥${p.price} / ${p.billing}</td>
+                    <td style="white-space:nowrap;"><strong>${p.traffic}</strong></td>
+                    <td style="white-space:nowrap;">¥${p.pricePerGB}</td>
+                    <td style="white-space:nowrap;">${p.speedLimit}</td>
+                    <td style="white-space:nowrap;">${p.deviceLimit}</td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -1097,10 +1097,10 @@ function buildAirportAndReviewPages() {
                 ${ap.plans.map(p => `
                   <tr>
                     <td><strong>${p.name}</strong></td>
-                    <td>¥${p.price} / ${p.billing}</td>
-                    <td><strong>${p.traffic}</strong></td>
-                    <td>¥${p.pricePerGB}</td>
-                    <td>${p.speedLimit} / ${p.deviceLimit}</td>
+                    <td style="white-space:nowrap;">¥${p.price} / ${p.billing}</td>
+                    <td style="white-space:nowrap;"><strong>${p.traffic}</strong></td>
+                    <td style="white-space:nowrap;">¥${p.pricePerGB}</td>
+                    <td style="white-space:nowrap;">${p.speedLimit} / ${p.deviceLimit}</td>
                   </tr>
                 `).join('')}
               </tbody>
