@@ -17,6 +17,7 @@ function ensureDir(dirPath) {
 function renderLayout({
   title,
   description,
+  keywords = '',
   canonicalPath, // e.g. '/', '/recommend/budget.html'
   h1,
   content,
@@ -53,7 +54,7 @@ function renderLayout({
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${title}</title>
   <meta name="description" content="${description}">
-  <link rel="canonical" href="${fullCanonical}">
+  ${keywords ? `<meta name="keywords" content="${keywords}">\n  ` : ''}<link rel="canonical" href="${fullCanonical}">
   <meta name="robots" content="index, follow">
   
   <!-- Open Graph / Bing Social -->
