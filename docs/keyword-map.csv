@@ -1,0 +1,21 @@
+Keyword,Intent,Target URL,Page Type,Priority,Title,H1
+机场推荐,商业调研与聚合推荐,https://clashhub.blog/,Homepage,P0,2026最新机场推荐与精选节点评测指南 - ClashHub,2026年稳定高速机场推荐与科学上网节点指南
+机场节点,技术查询与节点订阅,https://clashhub.blog/ranking/overall.html,Ranking,P0,2026优质机场节点综合排行榜TOP10 - 专线与流媒体解锁,2026全网优质机场节点综合排行榜
+性价比机场,价格敏感与套餐选购,https://clashhub.blog/ranking/value.html,Ranking,P0,2026高性价比机场推荐排行榜 - 每GB单价与年付优惠对比,2026年度高性价比机场精选推荐排行榜
+梯子推荐,稳定穿透与实用选购,https://clashhub.blog/recommend/stable.html,Recommend,P0,稳定防断连梯子推荐指南 - IEPL专线与敏感期保障,高可用稳定防断连梯子节点推荐指南
+vpn,通用工具搜索与认知普及,https://clashhub.blog/glossary/vpn-vs-airport.html,Glossary,P1,VPN与机场节点区别全解析 - 协议架构与适用场景对比,VPN与代理机场本质区别与选型对比
+vpn机场,替代方案与高速代理,https://clashhub.blog/recommend/budget.html,Recommend,P1,低预算平价VPN机场推荐 - 月付5元起平民实惠方案,平价实用型低预算VPN机场节点推荐
+vpn节点,网络连接与节点配置,https://clashhub.blog/guides/windows.html,Guide,P1,Windows客户端配置VPN节点新手教程 - Clash与v2rayN设置,Windows平台客户端配置机场节点与订阅教程
+vpn推荐,安全稳定与综合评选,https://clashhub.blog/recommend/premium.html,Recommend,P1,高端专线VPN推荐指南 - 游戏与办公低延迟方案,高端商业级专线VPN机场与低延迟节点推荐
+ChatGPT机场,AI工具解锁需求,https://clashhub.blog/recommend/ai.html,Recommend,P2,支持ChatGPT与Claude的AI机场推荐 - 解决IP风控与Access Denied,AI专用机场节点推荐与OpenAI解锁指南
+流媒体机场,Netflix/Disney+解锁,https://clashhub.blog/recommend/streaming.html,Recommend,P2,流媒体专线机场推荐 - 4K/8K解锁Netflix与YouTube,4K/8K超清流媒体解锁专线机场推荐
+新手机场推荐,小白入门与一键导入,https://clashhub.blog/recommend/beginner.html,Recommend,P2,新手小白入门机场推荐 - 一键导入与保姆级图文指南,零基础新手入门机场推荐与客户端使用指南
+机场横向对比,决策对比与参数筛选,https://clashhub.blog/compare/index.html,Tool,P1,机场横向对比工具 - 协议/线路/价格/流媒体支持全面PK,机场节点多维度横向在线对比工具
+IEPL专线解析,网络科普与线路理解,https://clashhub.blog/glossary/iepl-line.html,Glossary,P2,什么是IEPL内网专线？与直连中继区别深度科普,IEPL与IPLC内网专线深度解析与选型参考
+节点倍率计算,防坑省流与资费核算,https://clashhub.blog/glossary/node-multiplier.html,Glossary,P2,机场节点倍率是什么？教你看懂流量扣除陷阱,机场节点倍率规则与防超额扣费全指南
+Shadowrocket使用,iOS客户端教程,https://clashhub.blog/guides/ios.html,Guide,P1,iOS小火箭Shadowrocket配置教程 - 订阅添加与分流规则,iOS平台Shadowrocket添加机场节点配置指南
+Android客户端教程,安卓客户端配置,https://clashhub.blog/guides/android.html,Guide,P1,Android平台Clash与Surfboard使用教程 - 节点测速与分流,Android手机配置机场节点与客户端使用指南
+macOS客户端教程,苹果电脑客户端配置,https://clashhub.blog/guides/macos.html,Guide,P1,macOS平台Clash Verge与Surge配置教程 - 系统代理排错,macOS电脑配置机场节点与开机自启教程
+机场跑路避坑指南,风险防范与安全消费,https://clashhub.blog/blog/prevent-exit-scam.html,Blog,P1,机场跑路防坑指南 - 识破超低价年付与假专线套路,如何预防机场跑路风险：理性选购与订阅防坑指南
+主流代理协议对比,技术原理与协议选择,https://clashhub.blog/blog/protocols-comparison.html,Blog,P2,Shadowsocks vs Trojan vs VLESS - 2026主流代理协议深度评测,主流科学上网代理协议全方位评测与性能对比
+直连与专线区别,网络架构与稳定性考量,https://clashhub.blog/blog/direct-vs-relay-lines.html,Blog,P2,直连线路、公网中继与内网专线区别详解,直连、公网中继与IEPL内网专线稳定性对比全解

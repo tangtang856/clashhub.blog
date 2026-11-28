@@ -1,0 +1,6 @@
+# robots.txt for https://clashhub.blog/
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+Sitemap: https://clashhub.blog/sitemap.xml

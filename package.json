@@ -1,0 +1,23 @@
+{
+  "name": "clashhub-blog",
+  "version": "1.0.0",
+  "description": "专业中文机场评测与节点推荐资讯门户 - Bing SEO 优化静态网站",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node scripts/run-all-audits.js",
+    "audit": "node scripts/run-all-audits.js",
+    "indexnow": "node scripts/indexnow.js"
+  },
+  "keywords": [
+    "机场推荐",
+    "机场节点",
+    "性价比机场",
+    "梯子推荐",
+    "vpn",
+    "vpn机场",
+    "vpn节点",
+    "vpn推荐"
+  ],
+  "author": "ClashHub Team",
+  "license": "MIT"
+}
