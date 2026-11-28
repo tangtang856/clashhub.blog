@@ -718,46 +718,55 @@ function buildRankingPages() {
             ${r.ruleExpl}
           </div>
 
-          <h2>排行榜详细比对表格</h2>
-          <div class="table-wrapper">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th style="width:55px; text-align:center;">名次</th>
-                  <th style="min-width:200px;">机场名称</th>
-                  <th style="white-space:nowrap; min-width:115px;">起步价格</th>
-                  <th style="white-space:nowrap; min-width:95px;">折合每GB</th>
-                  <th style="min-width:150px;">线路架构</th>
-                  <th style="white-space:nowrap; text-align:center; min-width:95px;">实测稳定性</th>
-                  <th style="white-space:nowrap; text-align:center; min-width:115px;">专属优惠</th>
-                  <th style="white-space:nowrap; text-align:center; min-width:135px;">操作</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${sorted.map((ap, i) => `
-                  <tr>
-                    <td style="text-align:center;"><span class="rank-badge ${i === 0 ? 'rank-1' : (i === 1 ? 'rank-2' : (i === 2 ? 'rank-3' : 'rank-other'))}">${i + 1}</span></td>
-                    <td>
-                      <strong style="font-size:0.95rem;">${ap.name}</strong><br>
-                      <span style="font-size:0.8rem; color:var(--color-text-muted); line-height:1.4; display:inline-block; margin-top:2px;">${ap.tagline}</span>
-                    </td>
-                    <td style="white-space:nowrap;"><strong>¥${ap.startingPrice}</strong> <span style="font-size:0.8rem; color:var(--color-text-muted);">/ ${ap.billingCycle}</span></td>
-                    <td style="white-space:nowrap;"><strong style="color:var(--color-primary);">¥${ap.plans[0].pricePerGB}</strong></td>
-                    <td>${ap.lineType}</td>
-                    <td style="white-space:nowrap; text-align:center;"><strong style="color:var(--color-success);">${ap.stabilityScore}</strong></td>
-                    <td style="white-space:nowrap; text-align:center;">
-                      ${ap.coupon ? `<span style="font-size:0.75rem; color:#dc2626; background:#fee2e2; border:1px solid #fca5a5; padding:2px 8px; border-radius:4px; font-weight:700;">券: ${ap.coupon}</span>` : '<span style="color:var(--color-text-muted); font-size:0.8rem;">直享</span>'}
-                    </td>
-                    <td style="white-space:nowrap; text-align:center;">
-                      <div style="display:inline-flex; gap:0.4rem; align-items:center; justify-content:center;">
-                        <a href="${ap.affiliateUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary" style="padding:0.35rem 0.65rem; font-size:0.8rem; font-weight:700; white-space:nowrap;">直达 ↗</a>
-                        <a href="../review/${ap.slug}.html" class="btn btn-secondary" style="padding:0.35rem 0.65rem; font-size:0.8rem; white-space:nowrap;">评测</a>
-                      </div>
-                    </td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
+          <h2>14大品牌实力排行榜明细</h2>
+          <div class="leaderboard-deck" style="margin-bottom:2.5rem;">
+            ${sorted.map((ap, i) => {
+              const crownClass = i === 0 ? 'gold' : (i === 1 ? 'silver' : (i === 2 ? 'bronze' : 'common'));
+              const tierTopClass = i === 0 ? 'tier-top1' : '';
+              const pingNum = parseInt(ap.speedTestNodes ? ap.speedTestNodes[0].ping : '15');
+              const barWidth = Math.max(15, Math.min(100, 100 - (pingNum - 10) * 1.5));
+              return `
+                <div class="leaderboard-row ${tierTopClass}">
+                  <div class="rank-crown ${crownClass}">
+                    ${i === 0 ? '👑' : (i + 1)}
+                  </div>
+
+                  <div>
+                    <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                      <a href="../review/${ap.slug}.html" style="font-size:1.05rem; font-weight:800; color:var(--color-text); text-decoration:none;">${ap.name}</a>
+                      <span style="font-size:0.75rem; background:var(--color-surface-alt); padding:1px 6px; border-radius:4px; color:var(--color-text-secondary); border:1px solid var(--color-border);">${ap.lineType.split(' ')[0]}</span>
+                    </div>
+                    <div style="font-size:0.8rem; color:var(--color-text-muted); margin-top:0.25rem;">${ap.tagline}</div>
+                  </div>
+
+                  <div class="latency-meter">
+                    <div class="latency-val">
+                      <span class="pulse-dot" style="width:6px; height:6px;"></span>
+                      <span>实测 ${ap.speedTestNodes ? ap.speedTestNodes[0].ping : '15 ms'}</span>
+                    </div>
+                    <div class="latency-bar-bg">
+                      <div class="latency-bar-fill" style="width:${barWidth}%;"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <span style="font-size:1.1rem; font-weight:800; color:var(--color-primary);">¥${ap.startingPrice}</span>
+                    <span style="font-size:0.75rem; color:var(--color-text-muted);">/ ${ap.billingCycle}</span>
+                    <div style="font-size:0.75rem; color:var(--color-text-secondary);">单价 ¥${ap.plans[0].pricePerGB}/GB · ${ap.plans[0].traffic}</div>
+                  </div>
+
+                  <div>
+                    ${ap.coupon ? `<span style="font-size:0.75rem; color:var(--color-danger); background:var(--color-danger-bg); padding:2px 6px; border-radius:4px; font-weight:700; border:1px solid #fecaca;">券: ${ap.coupon}</span>` : '<span style="font-size:0.8rem; color:var(--color-text-muted);">官方直购</span>'}
+                    <div style="font-size:0.8rem; color:var(--color-text-muted); margin-top:0.2rem;">连通率 <strong>${ap.stabilityScore}</strong></div>
+                  </div>
+
+                  <div style="display:flex; gap:0.4rem; justify-content:flex-end;">
+                    <a href="${ap.affiliateUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary" style="padding:0.4rem 0.75rem; font-size:0.8rem; font-weight:700; white-space:nowrap;">直达 ↗</a>
+                    <a href="../review/${ap.slug}.html" class="btn btn-secondary" style="padding:0.4rem 0.75rem; font-size:0.8rem; white-space:nowrap;">评测</a>
+                  </div>
+                </div>
+              `;
+            }).join('')}
           </div>
 
           <h2>14大品牌亮点与适配人群一览</h2>
