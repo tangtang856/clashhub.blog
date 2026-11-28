@@ -850,29 +850,32 @@ function buildAirportAndReviewPages() {
     // 4.1 独立档案页 airport/[slug].html
     const profileH1 = `${ap.name}如何？2026最新套餐价格/流量/节点线路与测速信息`;
     const profileContent = `
-      <div class="container article-container" style="padding-top:2rem;">
-        <nav class="breadcrumbs">
-          <a href="../index.html">首页</a> &gt; 
-          <a href="../ranking/overall.html">机场档案</a> &gt; 
-          <span>${ap.name}</span>
-        </nav>
-        
-        <header class="article-header">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
-            <div>
-              <h1 class="article-title" style="margin:0;">${profileH1}</h1>
-              <p style="margin-top:0.5rem; color:var(--color-text-muted);">${ap.tagline}</p>
-            </div>
-            <a href="${ap.affiliateUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary" style="font-size:1rem; padding:0.6rem 1.25rem; font-weight:700;">
-              直达 ${ap.name} 官网 ↗
-            </a>
-          </div>
-          <div class="article-meta" style="margin-top:0.75rem;">
-            <span>最后核验日期：${ap.lastVerified}</span>
-            <span>数据来源：${ap.sources.join('、')}</span>
-            ${ap.coupon ? `<span><strong>专属优惠券：</strong><code style="color:var(--color-danger); font-size:1rem; font-weight:700;">${ap.coupon}</code> (${ap.couponDesc})</span>` : ''}
-          </div>
-        </header>
+      <div class="container" style="padding-top:2rem;">
+        <div class="review-split-layout">
+          <!-- 左侧：主要档案内容 -->
+          <article class="review-main-card">
+            <nav class="breadcrumbs">
+              <a href="../index.html">首页</a> &gt; 
+              <a href="../ranking/overall.html">机场档案</a> &gt; 
+              <span>${ap.name}</span>
+            </nav>
+            
+            <header class="article-header">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+                <div>
+                  <h1 class="article-title" style="margin:0;">${profileH1}</h1>
+                  <p style="margin-top:0.5rem; color:var(--color-text-muted);">${ap.tagline}</p>
+                </div>
+                <a href="${ap.affiliateUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary" style="font-size:1rem; padding:0.6rem 1.25rem; font-weight:700;">
+                  直达 ${ap.name} 官网 ↗
+                </a>
+              </div>
+              <div class="article-meta" style="margin-top:0.75rem;">
+                <span>最后核验日期：${ap.lastVerified}</span>
+                <span>数据来源：${ap.sources.join('、')}</span>
+                ${ap.coupon ? `<span><strong>专属优惠券：</strong><code style="color:var(--color-danger); font-size:1rem; font-weight:700;">${ap.coupon}</code> (${ap.couponDesc})</span>` : ''}
+              </div>
+            </header>
 
         <div class="content-body">
           <!-- 仪表盘核心 KPI 看板 -->
@@ -1043,7 +1046,64 @@ function buildAirportAndReviewPages() {
             <a href="../compare/index.html" class="btn btn-secondary">加入横向对比工具</a>
           </div>
         </div>
-      </div>
+      </article>
+
+      <!-- 右侧：吸顶悬浮快速跳转控制台 (档案页快捷导航) -->
+      <aside class="review-sidebar-col">
+        <div class="review-sticky-nav">
+          <div class="nav-widget-header">
+            <div class="nav-widget-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span>机场档案章节跳转</span>
+            </div>
+            <span class="nav-widget-cur-pos">No.${idx + 1} / ${airports.length}</span>
+          </div>
+
+          <!-- 下一家档案跳转大卡片 -->
+          <a href="./${nextAirport.slug}.html" class="nav-jump-next-btn">
+            <div class="jump-btn-label">
+              <span>下一家档案 ➔</span>
+              <span class="jump-btn-tag">立即查阅</span>
+            </div>
+            <div class="jump-btn-name">No.${(idx === airports.length - 1 ? 1 : idx + 2)} · ${nextAirport.name}</div>
+            <div class="jump-btn-desc">${nextAirport.tagline}</div>
+          </a>
+
+          <!-- 上一家档案跳转 -->
+          <a href="./${prevAirport.slug}.html" class="nav-jump-prev-btn">
+            <span class="prev-arrow">←</span>
+            <div class="prev-info">
+              <span class="prev-label">上一家档案</span>
+              <span class="prev-name">No.${(idx === 0 ? airports.length : idx)} · ${prevAirport.name}</span>
+            </div>
+          </a>
+
+          <!-- 14 大机场档案目录 -->
+          <div class="nav-airports-catalog">
+            <div class="catalog-header">
+              <span>14大品牌档案全览目录</span>
+              <span class="catalog-hint">点击直达</span>
+            </div>
+            <div class="catalog-list">
+              ${airports.map((item, itemIdx) => `
+                <a href="./${item.slug}.html" class="catalog-item ${item.slug === ap.slug ? 'active' : ''}">
+                  <span class="catalog-rank rank-${itemIdx + 1}">${itemIdx + 1}</span>
+                  <span class="catalog-name">${item.name}</span>
+                  <span class="catalog-price">¥${item.startingPrice}/月</span>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="nav-widget-cta">
+            <a href="../review/${ap.slug}.html" class="btn btn-secondary" style="width:100%; justify-content:center; font-weight:700;">
+              阅读该品牌深度实测报告 →
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
     `;
 
     const profileHtml = renderLayout({
@@ -1062,12 +1122,15 @@ function buildAirportAndReviewPages() {
     // 4.2 独立评测页 review/[slug].html
     const reviewH1 = `${ap.name}如何？2026真实评测：套餐价格/月度流量/节点线路与晚高峰测速报告`;
     const reviewContent = `
-      <div class="container article-container" style="padding-top:2rem;">
-        <nav class="breadcrumbs">
-          <a href="../index.html">首页</a> &gt; 
-          <a href="../ranking/overall.html">深度评测</a> &gt; 
-          <span>${ap.name} 实测报告</span>
-        </nav>
+      <div class="container" style="padding-top:2rem;">
+        <div class="review-split-layout">
+          <!-- 左侧：主体评测报告卡片 -->
+          <article class="review-main-card">
+            <nav class="breadcrumbs">
+              <a href="../index.html">首页</a> &gt; 
+              <a href="../ranking/overall.html">深度评测</a> &gt; 
+              <span>${ap.name} 实测报告</span>
+            </nav>
         
         <header class="article-header">
           <h1 class="article-title">${reviewH1}</h1>
@@ -1285,7 +1348,64 @@ function buildAirportAndReviewPages() {
             </a>
           </div>
         </div>
-      </div>
+      </article>
+
+      <!-- 右侧：吸顶悬浮快速跳转控制台 (用户红框区域：方便客户直接跳转下一章机场) -->
+      <aside class="review-sidebar-col">
+        <div class="review-sticky-nav">
+          <div class="nav-widget-header">
+            <div class="nav-widget-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span>评测章节快捷跳转</span>
+            </div>
+            <span class="nav-widget-cur-pos">第 ${idx + 1} / ${airports.length} 家</span>
+          </div>
+
+          <!-- 核心：下一章机场跳转大卡片 (醒目优先) -->
+          <a href="./${nextAirport.slug}.html" class="nav-jump-next-btn">
+            <div class="jump-btn-label">
+              <span>下一章机场 ➔</span>
+              <span class="jump-btn-tag">立即阅读</span>
+            </div>
+            <div class="jump-btn-name">No.${(idx === airports.length - 1 ? 1 : idx + 2)} · ${nextAirport.name}</div>
+            <div class="jump-btn-desc">${nextAirport.tagline}</div>
+          </a>
+
+          <!-- 上一章机场快捷入口 -->
+          <a href="./${prevAirport.slug}.html" class="nav-jump-prev-btn">
+            <span class="prev-arrow">←</span>
+            <div class="prev-info">
+              <span class="prev-label">上一章机场</span>
+              <span class="prev-name">No.${(idx === 0 ? airports.length : idx)} · ${prevAirport.name}</span>
+            </div>
+          </a>
+
+          <!-- 全站 14 家主流机场评测全览目录 -->
+          <div class="nav-airports-catalog">
+            <div class="catalog-header">
+              <span>14大品牌评测全览目录</span>
+              <span class="catalog-hint">点击直达</span>
+            </div>
+            <div class="catalog-list">
+              ${airports.map((item, itemIdx) => `
+                <a href="./${item.slug}.html" class="catalog-item ${item.slug === ap.slug ? 'active' : ''}">
+                  <span class="catalog-rank rank-${itemIdx + 1}">${itemIdx + 1}</span>
+                  <span class="catalog-name">${item.name}</span>
+                  <span class="catalog-price">¥${item.startingPrice}/月</span>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="nav-widget-cta">
+            <a href="${ap.affiliateUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary" style="width:100%; justify-content:center; font-weight:700;">
+              直达 ${ap.name} 官网 ↗
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
     `;
 
     const reviewHtml = renderLayout({
