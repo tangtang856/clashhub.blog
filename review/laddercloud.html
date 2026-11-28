@@ -270,60 +270,74 @@
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>测试节点与地区</th>
-                  <th>落地物理机房</th>
-                  <th>晚高峰延迟 (Ping)</th>
-                  <th>网络抖动 (Jitter)</th>
-                  <th>丢包率</th>
-                  <th>峰值下行带宽</th>
-                  <th>YouTube 4K速率</th>
-                  <th>推荐应用场景</th>
+                  <th style="min-width:180px;">节点与落地机房</th>
+                  <th style="white-space:nowrap;">晚高峰延迟</th>
+                  <th style="white-space:nowrap; text-align:center;">丢包率</th>
+                  <th style="white-space:nowrap;">峰值下行</th>
+                  <th style="white-space:nowrap;">YouTube 4K</th>
+                  <th style="white-space:nowrap;">推荐场景</th>
                 </tr>
               </thead>
               <tbody>
                 
                   <tr>
-                    <td><strong>🇭🇰 香港 HK</strong></td>
-                    <td>香港沙田电信 BGP 优化中继出口</td>
-                    <td><strong style="color:var(--color-primary);">21 ms</strong></td>
-                    <td>1.5 ms</td>
-                    <td>0.3%</td>
-                    <td><strong>700 Mbps</strong></td>
-                    <td><span style="color:var(--color-success); font-weight:700;">105,000 Kbps</span></td>
-                    <td><span style="font-size:0.85rem;">4K 视频秒开、日常网页秒刷、跨国办公</span></td>
+                    <td>
+                      <strong>🇭🇰 香港 HK</strong><br>
+                      <span style="font-size:0.78rem; color:var(--color-text-muted);">香港沙田电信 BGP 优化中继出口</span>
+                    </td>
+                    <td style="white-space:nowrap;">
+                      <strong style="color:var(--color-primary);">21 ms</strong><br>
+                      <span style="font-size:0.75rem; color:var(--color-text-muted);">抖动 1.5 ms</span>
+                    </td>
+                    <td style="white-space:nowrap; text-align:center;">0.3%</td>
+                    <td style="white-space:nowrap;"><strong>700 Mbps</strong></td>
+                    <td style="white-space:nowrap;"><strong style="color:var(--color-success);">105,000 Kbps</strong></td>
+                    <td style="white-space:nowrap;"><span style="font-size:0.8rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; border:1px solid var(--color-border);">4K 视频秒开、日常网页秒刷、跨国办公</span></td>
                   </tr>
                 
                   <tr>
-                    <td><strong>🇯🇵 日本 JP</strong></td>
-                    <td>东京大手町软银 BBTEC / NTT 优化线路</td>
-                    <td><strong style="color:var(--color-primary);">38 ms</strong></td>
-                    <td>1.8 ms</td>
-                    <td>0.4%</td>
-                    <td><strong>650 Mbps</strong></td>
-                    <td><span style="color:var(--color-success); font-weight:700;">96,000 Kbps</span></td>
-                    <td><span style="font-size:0.85rem;">ChatGPT、Claude 3.5 纯净直连、日服手游</span></td>
+                    <td>
+                      <strong>🇯🇵 日本 JP</strong><br>
+                      <span style="font-size:0.78rem; color:var(--color-text-muted);">东京大手町软银 BBTEC / NTT 优化线路</span>
+                    </td>
+                    <td style="white-space:nowrap;">
+                      <strong style="color:var(--color-primary);">38 ms</strong><br>
+                      <span style="font-size:0.75rem; color:var(--color-text-muted);">抖动 1.8 ms</span>
+                    </td>
+                    <td style="white-space:nowrap; text-align:center;">0.4%</td>
+                    <td style="white-space:nowrap;"><strong>650 Mbps</strong></td>
+                    <td style="white-space:nowrap;"><strong style="color:var(--color-success);">96,000 Kbps</strong></td>
+                    <td style="white-space:nowrap;"><span style="font-size:0.8rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; border:1px solid var(--color-border);">ChatGPT、Claude 3.5 纯净直连、日服手游</span></td>
                   </tr>
                 
                   <tr>
-                    <td><strong>🇸🇬 新加坡 SG</strong></td>
-                    <td>新加坡 Singtel 优质跨境专线</td>
-                    <td><strong style="color:var(--color-primary);">44 ms</strong></td>
-                    <td>2.0 ms</td>
-                    <td>0.4%</td>
-                    <td><strong>620 Mbps</strong></td>
-                    <td><span style="color:var(--color-success); font-weight:700;">92,000 Kbps</span></td>
-                    <td><span style="font-size:0.85rem;">Shopee/Lazada 跨境电商、多媒体下载</span></td>
+                    <td>
+                      <strong>🇸🇬 新加坡 SG</strong><br>
+                      <span style="font-size:0.78rem; color:var(--color-text-muted);">新加坡 Singtel 优质跨境专线</span>
+                    </td>
+                    <td style="white-space:nowrap;">
+                      <strong style="color:var(--color-primary);">44 ms</strong><br>
+                      <span style="font-size:0.75rem; color:var(--color-text-muted);">抖动 2.0 ms</span>
+                    </td>
+                    <td style="white-space:nowrap; text-align:center;">0.4%</td>
+                    <td style="white-space:nowrap;"><strong>620 Mbps</strong></td>
+                    <td style="white-space:nowrap;"><strong style="color:var(--color-success);">92,000 Kbps</strong></td>
+                    <td style="white-space:nowrap;"><span style="font-size:0.8rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; border:1px solid var(--color-border);">Shopee/Lazada 跨境电商、多媒体下载</span></td>
                   </tr>
                 
                   <tr>
-                    <td><strong>🇺🇸 美国 US</strong></td>
-                    <td>圣何塞 / 洛杉矶 CN2 GIA 高速回程</td>
-                    <td><strong style="color:var(--color-primary);">142 ms</strong></td>
-                    <td>2.8 ms</td>
-                    <td>0.5%</td>
-                    <td><strong>560 Mbps</strong></td>
-                    <td><span style="color:var(--color-success); font-weight:700;">85,000 Kbps</span></td>
-                    <td><span style="font-size:0.85rem;">美区流媒体解锁、海外学术论文极速查阅</span></td>
+                    <td>
+                      <strong>🇺🇸 美国 US</strong><br>
+                      <span style="font-size:0.78rem; color:var(--color-text-muted);">圣何塞 / 洛杉矶 CN2 GIA 高速回程</span>
+                    </td>
+                    <td style="white-space:nowrap;">
+                      <strong style="color:var(--color-primary);">142 ms</strong><br>
+                      <span style="font-size:0.75rem; color:var(--color-text-muted);">抖动 2.8 ms</span>
+                    </td>
+                    <td style="white-space:nowrap; text-align:center;">0.5%</td>
+                    <td style="white-space:nowrap;"><strong>560 Mbps</strong></td>
+                    <td style="white-space:nowrap;"><strong style="color:var(--color-success);">85,000 Kbps</strong></td>
+                    <td style="white-space:nowrap;"><span style="font-size:0.8rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; border:1px solid var(--color-border);">美区流媒体解锁、海外学术论文极速查阅</span></td>
                   </tr>
                 
               </tbody>

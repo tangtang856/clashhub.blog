@@ -917,27 +917,29 @@ function buildAirportAndReviewPages() {
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>测试节点与地区</th>
-                  <th>落地物理机房</th>
-                  <th>晚高峰延迟 (Ping)</th>
-                  <th>网络抖动 (Jitter)</th>
-                  <th>丢包率</th>
-                  <th>峰值下行带宽</th>
-                  <th>YouTube 4K速率</th>
-                  <th>推荐应用场景</th>
+                  <th style="min-width:180px;">节点与落地机房</th>
+                  <th style="white-space:nowrap;">晚高峰延迟</th>
+                  <th style="white-space:nowrap; text-align:center;">丢包率</th>
+                  <th style="white-space:nowrap;">峰值下行</th>
+                  <th style="white-space:nowrap;">YouTube 4K</th>
+                  <th style="white-space:nowrap;">推荐场景</th>
                 </tr>
               </thead>
               <tbody>
                 ${(ap.speedTestNodes || []).map(sn => `
                   <tr>
-                    <td><strong>${sn.region}</strong></td>
-                    <td>${sn.datacenter}</td>
-                    <td><strong style="color:var(--color-primary);">${sn.ping}</strong></td>
-                    <td>${sn.jitter}</td>
-                    <td>${sn.lossRate}</td>
-                    <td><strong>${sn.downloadSpeed}</strong></td>
-                    <td><span style="color:var(--color-success); font-weight:700;">${sn.ytSpeed}</span></td>
-                    <td><span style="font-size:0.85rem;">${sn.scenario}</span></td>
+                    <td>
+                      <strong>${sn.region}</strong><br>
+                      <span style="font-size:0.78rem; color:var(--color-text-muted);">${sn.datacenter}</span>
+                    </td>
+                    <td style="white-space:nowrap;">
+                      <strong style="color:var(--color-primary);">${sn.ping}</strong><br>
+                      <span style="font-size:0.75rem; color:var(--color-text-muted);">抖动 ${sn.jitter}</span>
+                    </td>
+                    <td style="white-space:nowrap; text-align:center;">${sn.lossRate}</td>
+                    <td style="white-space:nowrap;"><strong>${sn.downloadSpeed}</strong></td>
+                    <td style="white-space:nowrap;"><strong style="color:var(--color-success);">${sn.ytSpeed}</strong></td>
+                    <td style="white-space:nowrap;"><span style="font-size:0.8rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; border:1px solid var(--color-border);">${sn.scenario}</span></td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -1129,27 +1131,29 @@ function buildAirportAndReviewPages() {
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>测试节点与地区</th>
-                  <th>落地物理机房</th>
-                  <th>晚高峰延迟 (Ping)</th>
-                  <th>网络抖动 (Jitter)</th>
-                  <th>丢包率</th>
-                  <th>峰值下行带宽</th>
-                  <th>YouTube 4K速率</th>
-                  <th>推荐应用场景</th>
+                  <th style="min-width:180px;">节点与落地机房</th>
+                  <th style="white-space:nowrap;">晚高峰延迟</th>
+                  <th style="white-space:nowrap; text-align:center;">丢包率</th>
+                  <th style="white-space:nowrap;">峰值下行</th>
+                  <th style="white-space:nowrap;">YouTube 4K</th>
+                  <th style="white-space:nowrap;">推荐场景</th>
                 </tr>
               </thead>
               <tbody>
                 ${(ap.speedTestNodes || []).map(sn => `
                   <tr>
-                    <td><strong>${sn.region}</strong></td>
-                    <td>${sn.datacenter}</td>
-                    <td><strong style="color:var(--color-primary);">${sn.ping}</strong></td>
-                    <td>${sn.jitter}</td>
-                    <td>${sn.lossRate}</td>
-                    <td><strong>${sn.downloadSpeed}</strong></td>
-                    <td><span style="color:var(--color-success); font-weight:700;">${sn.ytSpeed}</span></td>
-                    <td><span style="font-size:0.85rem;">${sn.scenario}</span></td>
+                    <td>
+                      <strong>${sn.region}</strong><br>
+                      <span style="font-size:0.78rem; color:var(--color-text-muted);">${sn.datacenter}</span>
+                    </td>
+                    <td style="white-space:nowrap;">
+                      <strong style="color:var(--color-primary);">${sn.ping}</strong><br>
+                      <span style="font-size:0.75rem; color:var(--color-text-muted);">抖动 ${sn.jitter}</span>
+                    </td>
+                    <td style="white-space:nowrap; text-align:center;">${sn.lossRate}</td>
+                    <td style="white-space:nowrap;"><strong>${sn.downloadSpeed}</strong></td>
+                    <td style="white-space:nowrap;"><strong style="color:var(--color-success);">${sn.ytSpeed}</strong></td>
+                    <td style="white-space:nowrap;"><span style="font-size:0.8rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; border:1px solid var(--color-border);">${sn.scenario}</span></td>
                   </tr>
                 `).join('')}
               </tbody>

@@ -266,60 +266,74 @@
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>测试节点与地区</th>
-                  <th>落地物理机房</th>
-                  <th>晚高峰延迟 (Ping)</th>
-                  <th>网络抖动 (Jitter)</th>
-                  <th>丢包率</th>
-                  <th>峰值下行带宽</th>
-                  <th>YouTube 4K速率</th>
-                  <th>推荐应用场景</th>
+                  <th style="min-width:180px;">节点与落地机房</th>
+                  <th style="white-space:nowrap;">晚高峰延迟</th>
+                  <th style="white-space:nowrap; text-align:center;">丢包率</th>
+                  <th style="white-space:nowrap;">峰值下行</th>
+                  <th style="white-space:nowrap;">YouTube 4K</th>
+                  <th style="white-space:nowrap;">推荐场景</th>
                 </tr>
               </thead>
               <tbody>
                 
                   <tr>
-                    <td><strong>🇭🇰 香港 HK</strong></td>
-                    <td>香港公网 BGP 入口隧道加速</td>
-                    <td><strong style="color:var(--color-primary);">22 ms</strong></td>
-                    <td>2.5 ms</td>
-                    <td>0.8%</td>
-                    <td><strong>550 Mbps</strong></td>
-                    <td><span style="color:var(--color-success); font-weight:700;">82,000 Kbps</span></td>
-                    <td><span style="font-size:0.85rem;">日常主力上网、1080P/4K 流畅观影</span></td>
+                    <td>
+                      <strong>🇭🇰 香港 HK</strong><br>
+                      <span style="font-size:0.78rem; color:var(--color-text-muted);">香港公网 BGP 入口隧道加速</span>
+                    </td>
+                    <td style="white-space:nowrap;">
+                      <strong style="color:var(--color-primary);">22 ms</strong><br>
+                      <span style="font-size:0.75rem; color:var(--color-text-muted);">抖动 2.5 ms</span>
+                    </td>
+                    <td style="white-space:nowrap; text-align:center;">0.8%</td>
+                    <td style="white-space:nowrap;"><strong>550 Mbps</strong></td>
+                    <td style="white-space:nowrap;"><strong style="color:var(--color-success);">82,000 Kbps</strong></td>
+                    <td style="white-space:nowrap;"><span style="font-size:0.8rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; border:1px solid var(--color-border);">日常主力上网、1080P/4K 流畅观影</span></td>
                   </tr>
                 
                   <tr>
-                    <td><strong>🇯🇵 日本 JP</strong></td>
-                    <td>日本东京多线隧道中转</td>
-                    <td><strong style="color:var(--color-primary);">48 ms</strong></td>
-                    <td>2.8 ms</td>
-                    <td>0.9%</td>
-                    <td><strong>490 Mbps</strong></td>
-                    <td><span style="color:var(--color-success); font-weight:700;">75,000 Kbps</span></td>
-                    <td><span style="font-size:0.85rem;">日常查阅代码、维基百科与社交软件</span></td>
+                    <td>
+                      <strong>🇯🇵 日本 JP</strong><br>
+                      <span style="font-size:0.78rem; color:var(--color-text-muted);">日本东京多线隧道中转</span>
+                    </td>
+                    <td style="white-space:nowrap;">
+                      <strong style="color:var(--color-primary);">48 ms</strong><br>
+                      <span style="font-size:0.75rem; color:var(--color-text-muted);">抖动 2.8 ms</span>
+                    </td>
+                    <td style="white-space:nowrap; text-align:center;">0.9%</td>
+                    <td style="white-space:nowrap;"><strong>490 Mbps</strong></td>
+                    <td style="white-space:nowrap;"><strong style="color:var(--color-success);">75,000 Kbps</strong></td>
+                    <td style="white-space:nowrap;"><span style="font-size:0.8rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; border:1px solid var(--color-border);">日常查阅代码、维基百科与社交软件</span></td>
                   </tr>
                 
                   <tr>
-                    <td><strong>🇸🇬 新加坡 SG</strong></td>
-                    <td>新加坡优质中转节点</td>
-                    <td><strong style="color:var(--color-primary);">55 ms</strong></td>
-                    <td>3.2 ms</td>
-                    <td>1.0%</td>
-                    <td><strong>460 Mbps</strong></td>
-                    <td><span style="color:var(--color-success); font-weight:700;">71,000 Kbps</span></td>
-                    <td><span style="font-size:0.85rem;">日常流媒体播放与网页加速</span></td>
+                    <td>
+                      <strong>🇸🇬 新加坡 SG</strong><br>
+                      <span style="font-size:0.78rem; color:var(--color-text-muted);">新加坡优质中转节点</span>
+                    </td>
+                    <td style="white-space:nowrap;">
+                      <strong style="color:var(--color-primary);">55 ms</strong><br>
+                      <span style="font-size:0.75rem; color:var(--color-text-muted);">抖动 3.2 ms</span>
+                    </td>
+                    <td style="white-space:nowrap; text-align:center;">1.0%</td>
+                    <td style="white-space:nowrap;"><strong>460 Mbps</strong></td>
+                    <td style="white-space:nowrap;"><strong style="color:var(--color-success);">71,000 Kbps</strong></td>
+                    <td style="white-space:nowrap;"><span style="font-size:0.8rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; border:1px solid var(--color-border);">日常流媒体播放与网页加速</span></td>
                   </tr>
                 
                   <tr>
-                    <td><strong>🇺🇸 美国 US</strong></td>
-                    <td>美国西海岸高速中继节点</td>
-                    <td><strong style="color:var(--color-primary);">162 ms</strong></td>
-                    <td>3.9 ms</td>
-                    <td>1.2%</td>
-                    <td><strong>420 Mbps</strong></td>
-                    <td><span style="color:var(--color-success); font-weight:700;">65,000 Kbps</span></td>
-                    <td><span style="font-size:0.85rem;">备用应急线路、国际轻度浏览</span></td>
+                    <td>
+                      <strong>🇺🇸 美国 US</strong><br>
+                      <span style="font-size:0.78rem; color:var(--color-text-muted);">美国西海岸高速中继节点</span>
+                    </td>
+                    <td style="white-space:nowrap;">
+                      <strong style="color:var(--color-primary);">162 ms</strong><br>
+                      <span style="font-size:0.75rem; color:var(--color-text-muted);">抖动 3.9 ms</span>
+                    </td>
+                    <td style="white-space:nowrap; text-align:center;">1.2%</td>
+                    <td style="white-space:nowrap;"><strong>420 Mbps</strong></td>
+                    <td style="white-space:nowrap;"><strong style="color:var(--color-success);">65,000 Kbps</strong></td>
+                    <td style="white-space:nowrap;"><span style="font-size:0.8rem; background:var(--color-surface-alt); padding:2px 8px; border-radius:4px; border:1px solid var(--color-border);">备用应急线路、国际轻度浏览</span></td>
                   </tr>
                 
               </tbody>
