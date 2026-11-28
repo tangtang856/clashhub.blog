@@ -495,68 +495,93 @@ function buildRecommendPages() {
   const topics = [
     {
       slug: 'budget',
-      title: '低预算平价VPN机场推荐 - 月付4.9元起平民实惠方案 - ClashHub',
-      h1: '平价实用型低预算VPN机场节点推荐',
-      desc: '专为预算有限的学生党与轻度上网人群精选的平价实用型机场，月付低至4.9-10元，拒绝天价溢价，满足高性价比科学上网需求。',
+      title: '性价比机场推荐2026 - 月付4.9元起便宜梯子与学生党低预算方案 - ClashHub',
+      h1: '2026 高性价比便宜机场推荐：月付¥4.9起学生党低预算科学上网指南',
+      badgeClass: 'topic-badge-budget',
+      badgeText: '💰 极致性价比 · 低预算省钱专区',
+      coreDimension: '每GB单价 · 计费周期灵活性 · 基础稳定度',
+      desc: '专为预算有限的学生党、科研查阅及轻度上网人群量身打造。汇集月付低至 ¥4.9 ~ ¥10 元的高性价比平价便宜机场，深度拆解每GB资费与套餐套路，拒绝天价溢价。',
       matchFilter: ap => ap.startingPrice <= 15 || ap.plans[0].pricePerGB <= 0.08,
       detailAnalysis: `
-        <h2>为什么选择平价实用型机场？</h2>
-        <p>很多用户每月只是查阅维基百科、GitHub 或观看 YouTube 视频，每月消耗流量在 50-200GB 以内。平价机场通过弹性资源中继与大带宽调度，大幅拉低了准入门槛。例如 <a href="../review/feiv.html">飞V</a> 起步仅需 ¥4.9/月，<a href="../review/breezenet.html">微风网络 Breezenet</a> ¥8/月即送 200GB 高速专线流量。</p>
+        <h2>一、低预算选购核心原则：拒绝“一元跑路云”，认准按月试错</h2>
+        <p>很多新手为了省钱去买所谓的“一元年付机场”，结果两周不到就频繁断连跑路。平价机场的健康选购法则应当是：<strong>月付不超过 10 元、支持按月续费、拥有至少两条冗余中转入口</strong>。例如 <a href="../review/feiv.html">飞V</a> 起步仅需 ¥4.9/月即可拥有稳定备用网络，<a href="../review/breezenet.html">微风网络 Breezenet</a> ¥8/月即提供 200GB 高速内网专线流量，每 GB 仅合 4 分钱。</p>
+        
+        <h2>二、平价梯子三大预算梯队与选型矩阵</h2>
+        <div class="callout callout-info" style="margin:1rem 0;">
+          • <strong>极低门槛尝鲜档（月付 ¥4.9 ~ ¥7 元）</strong>：适合日常查阅文献、收发 Gmail、偶尔轻度翻看推特与维基百科；首推 <a href="../review/feiv.html">飞V</a>、<a href="../review/feimaoyun.html">飞猫云</a>。<br>
+          • <strong>大流量主力档（月付 ¥8 ~ ¥10 元）</strong>：兼顾日常 1080P/4K 高清视频追剧与充足流量；首推 <a href="../review/breezenet.html">微风网络 Breezenet</a> (200GB超大配额)。<br>
+          • <strong>弹性多协议备用档（月付 ¥10 ~ ¥20 元）</strong>：具备双协议热备；首推 <a href="../review/muguang.html">暮光网络</a>、<a href="../review/laddercloud.html">梯子云</a>。
+        </div>
       `
     },
     {
       slug: 'premium',
-      title: '高端专线VPN推荐指南 - 游戏与办公低延迟方案 - ClashHub',
-      h1: '高端商业级专线VPN机场与低延迟节点推荐',
-      desc: '精选全IEPL/IPLC跨境内网专线高端机场，晚高峰零丢包、超低延迟，适合跨国外贸、跨境电商、国际游戏及远程办公生产力人群。',
+      title: '高端专线机场推荐2026 - 纯物理IEPL/IPLC跨境内网专线与游戏梯子 - ClashHub',
+      h1: '2026 高端IEPL/IPLC专线机场推荐：跨境外贸与低延迟电竞极速方案',
+      badgeClass: 'topic-badge-premium',
+      badgeText: '⚡ 物理专线 · 极低延迟生产力专区',
+      coreDimension: '物理内网直通 · 晚高峰零丢包 · 15ms极低延迟',
+      desc: '专为外贸跨国协同、跨境电商、远程开发及外服竞技游戏打造。全线部署纯物理 IEPL/IPLC 跨境内网专线，晚高峰零丢包、低至15ms超低延迟，特殊敏感时期不失联。',
       matchFilter: ap => ap.lineType.includes('专线') || ap.lineType.includes('IEPL') || ap.lineType.includes('IPLC'),
       detailAnalysis: `
-        <h2>高端专线机场的核心技术优势</h2>
-        <p>高端机场通常采用物理级内网专线（IEPL/IPLC），端到端直通海外 POP 机房，完全绕过了公网国际出口路由器和防火墙检测。即使在敏感时期，也能保持 98% 以上的高可用率，极少发生网络抖动和阻断。</p>
+        <h2>一、纯物理跨境内网专线（IEPL/IPLC）的无可替代性</h2>
+        <p>普通公网中转在晚高峰常常因国际出口总带宽拥挤而发生高达 20%~40% 的丢包，而纯物理专线拥有端到端私有隧道，彻底避开公网路由堵塞与审查探测。在晚高峰（20:00 - 23:30），香港节点延迟稳定维持在 15~20ms，无论是 Steam/PS5 联机加速，还是 Zoom/Teams 跨国视频会议，都能获得丝滑体验。</p>
       `
     },
     {
       slug: 'beginner',
-      title: '新手小白入门机场推荐 - 一键导入与保姆级图文指南 - ClashHub',
-      h1: '零基础新手入门机场推荐与客户端使用指南',
-      desc: '针对零基础新手的科学上网选购与使用指南，精选后台直观、支持一键导入主流客户端、拥有图文保姆教程及人工客服的优质服务商。',
+      title: '新手机场推荐2026 - 零基础科学上网与客户端一键导入指南 - ClashHub',
+      h1: '2026 新手科学上网零门槛指南：一键导入与免复杂配置梯子推荐',
+      badgeClass: 'topic-badge-beginner',
+      badgeText: '🔰 零基础无门槛 · 开箱即用上手专区',
+      coreDimension: '一键导入订阅 · 中文保姆教程 · 人工工单响应',
+      desc: '针对首次接触代理客户端的新手小白。精选后台支持一键导入 Clash / Shadowrocket、具备完整中文图文教程与实时售后支持的友好型服务商，彻底告别繁琐代码配置。',
       matchFilter: ap => ap.advantages.some(a => a.includes('导入') || a.includes('新手') || a.includes('自研')),
       detailAnalysis: `
-        <h2>新手最常遇到的三大翻车现场</h2>
-        <p>1. 买了订阅不知道怎么用；2. 订阅导入后客户端报错；3. 误点了全局代理导致国内软件卡顿。本专题精选的机场后台均提供“一键导入到 Clash / 小火箭”的快捷按钮，并配备详尽的新手排错手册。</p>
+        <h2>一、小白新手从零上手的“三步极速法则”</h2>
+        <p>1. 注册选购月付套餐；2. 在用户后台点击「一键导入到客户端」；3. 在客户端中开启代理开关，即可畅通无阻访问全球互联网。如需安装客户端，可直接参考本站提供的 <a href="../guides/windows.html">Windows 客户端配置</a> 或 <a href="../guides/ios.html">iOS 小火箭教程</a>。</p>
       `
     },
     {
       slug: 'stable',
-      title: '稳定防断连梯子推荐指南 - IEPL专线与敏感期保障 - ClashHub',
-      h1: '高可用稳定防断连梯子节点推荐指南',
-      desc: '全面盘点具备双入口热备、冗余中继及高抗封锁能力的稳定型梯子节点，敏感时期不失联，日常使用不操心。',
+      title: '稳定防断连梯子推荐2026 - 多入口热备与敏感期高可用机场 - ClashHub',
+      h1: '2026 稳定防断连梯子精选推荐：多线BGP热备与敏感期不失联保障方案',
+      badgeClass: 'topic-badge-stable',
+      badgeText: '🛡️ 高可用容灾 · 敏感期防断连专区',
+      coreDimension: 'SLA 连通率保障 · 多地多线冗余 · 故障自动切换',
+      desc: '聚焦链路冗余度与抗封锁能力。甄选配备多入口 BGP 热备调度、智能故障切换的高可用机场，在特殊敏感时期依旧坚挺可用，满足跨国业务不中断需求。',
       matchFilter: ap => parseInt(ap.stabilityScore) >= 94,
       detailAnalysis: `
-        <h2>断连的底层原因与防御机制</h2>
-        <p>直连节点一旦 IP 被识别就会被封锁黑名单；普通单入口中继如果入口服务器受阻也会整体瘫痪。真正的高可用机场采用多地多线 BGP 入口与智能 DNS 故障转移机制，当某条线路异常时会在数秒内自动切走流量。</p>
+        <h2>一、如何做到敏感时期持续稳定防断连？</h2>
+        <p>高可用机场不依赖单一公网出口，而是通过广州、深圳、上海、北京等多地优质 BGP 入口互备，并在后端部署了动态健康检查与流量倒换机制。一旦某条专线因突发维护受到影响，核心路由系统在毫秒级便将节点请求平滑切换到备用隧道。</p>
       `
     },
     {
       slug: 'ai',
-      title: '支持ChatGPT与Claude的AI机场推荐 - 解决IP风控与Access Denied - ClashHub',
-      h1: 'AI专用机场节点推荐与OpenAI解锁指南',
-      desc: '精选针对 OpenAI、Claude 3.5、Midjourney 及 Perplexity 做了原生住宅宽带 IP 优化的机场节点，彻底告别频繁的验证码与封号风险。',
+      title: 'ChatGPT专用机场推荐2026 - Claude 3.5与OpenAI原生住宅IP梯子 - ClashHub',
+      h1: '2026 ChatGPT与Claude原生家宽专线推荐：彻底告别Access Denied与封控',
+      badgeClass: 'topic-badge-ai',
+      badgeText: '🤖 AI大模型专线 · 纯净原生住宅IP',
+      coreDimension: '原生住宅IP · 双ISP纯净出口 · 免Cloudflare验证码',
+      desc: '解决 AI 访问频繁出现的 Access Denied、验证码死循环及封号难题。精选提供纯净住宅宽带原生 IP、双 ISP 出口的专业 AI 梯子方案，流畅支持 ChatGPT Plus、Claude 3.5 Sonnet 与 Sora。',
       matchFilter: ap => ap.aiSupport.some(ai => ai.includes('原生') || ai.includes('免验证') || ai.includes('纯净')),
       detailAnalysis: `
-        <h2>AI工具封号与拦截的本质</h2>
-        <p>OpenAI 与 Anthropic 对云服务器机房 IP（如 DigitalOcean、AWS、Linode）极其警惕。优质的 AI 机场会采购当地民用家宽（Residential IP）或小众优质原生 IP 作为落地跳板，大幅降低安全风控等级。</p>
+        <h2>一、为什么机房普通节点无法顺畅使用 ChatGPT？</h2>
+        <p>OpenAI、Anthropic 等头部 AI 服务商对 IDC 商业机房 IP 设有极其严苛的风控策略。本专题精选的机场专门采购了海外当地住宅宽带（Residential IP）或小众高质量原生 IP 作为解锁落地，彻底扫除 IP 污染导致的拒绝访问和误封风险。</p>
       `
     },
     {
       slug: 'streaming',
-      title: '流媒体专线机场推荐 - 4K/8K解锁Netflix与YouTube - ClashHub',
-      h1: '4K/8K超清流媒体解锁专线机场推荐',
-      desc: '盘点完美解锁 Netflix 各区自制剧与非自制剧、Disney+、HBO Max、Hulu 的高速流媒体专线机场，高速大带宽秒开无缓冲。',
+      title: '流媒体机场推荐2026 - 4K/8K超清解锁Netflix与YouTube Premium - ClashHub',
+      h1: '2026 4K/8K超清流媒体梯子精选：Netflix全球片库与Disney+秒开指南',
+      badgeClass: 'topic-badge-streaming',
+      badgeText: '🎬 4K/8K影音解锁 · 奈飞追剧首选专区',
+      coreDimension: '原生解锁全片库 · 晚高峰千兆带宽 · 4K秒开不转圈',
+      desc: '专为海外影视追剧爱好者精选。完美原生解锁 Netflix 非自制剧片库、Disney+、HBO Max、YouTube 4K/8K 及动画疯，千兆大带宽流畅不转圈，音画质全开。',
       matchFilter: ap => ap.streamingSupport.some(s => s.includes('Netflix') || s.includes('YouTube')),
       detailAnalysis: `
-        <h2>流媒体解锁（Unblock）是如何实现的？</h2>
-        <p>流媒体平台通过 IP 数据库识别访问来源。如果发现 IP 属于机房 IP，就会限制只能观看自制剧（如 Netflix Originals）或直接报错。流媒体优化节点通过设立 DNS 解锁服务器或家庭宽带落地中转，实现原生片库的完全解锁。</p>
+        <h2>一、流媒体满血解锁与 4K 高码率流畅播放保障</h2>
+        <p>不仅要解锁版权限制，更要有充裕的晚高峰下行带宽。精选节点经实测晚高峰 YouTube 速率均超过 80,000 ~ 120,000 Kbps，拖动进度条无需缓冲等待，支持 Apple TV、电视盒子与投影仪大屏观影。</p>
       `
     }
   ];
@@ -569,21 +594,23 @@ function buildRecommendPages() {
       <div class="container article-container" style="padding-top:2rem;">
         <nav class="breadcrumbs">
           <a href="../index.html">首页</a> &gt; 
-          <a href="./budget.html">机场推荐</a> &gt; 
-          <span>${t.h1}</span>
+          <a href="./budget.html">专题推荐</a> &gt; 
+          <span>${t.badgeText.split(' · ')[0]}</span>
         </nav>
         
-        <header class="article-header">
-          <h1 class="article-title">${t.h1}</h1>
-          <div class="article-meta">
-            <span>最后核实：2026-03-20</span>
-            <span>来源：ClashHub 评测中心 (14家精选品牌实测)</span>
-            <span>分类：专题精选</span>
+        <!-- 专题沉浸式专属 Hero 头部 (彻底与首页区分) -->
+        <div class="topic-hero-deck">
+          <div class="topic-badge-pill ${t.badgeClass}">${t.badgeText}</div>
+          <h1 class="topic-hero-title">${t.h1}</h1>
+          <p class="topic-hero-desc">${t.desc}</p>
+          <div class="topic-hero-meta">
+            <span>📅 最新实测核实：2026-03-20</span>
+            <span>🎯 核心考量：${t.coreDimension}</span>
+            <span>🛡️ 数据来源：ClashHub 评测实验室实测提取</span>
           </div>
-        </header>
+        </div>
 
         <div class="content-body">
-          <p>${t.desc}</p>
           ${t.detailAnalysis}
 
           <h2>符合本次标准的精选推荐方案</h2>
