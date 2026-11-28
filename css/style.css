@@ -122,42 +122,76 @@ a:hover {
   }
 }
 
-/* Standalone container headers (guides/index, blog/index, compare/index) */
-.container > .breadcrumbs,
-.container > nav.breadcrumbs {
+/* Standalone container headers (guides/index, blog/index, compare/index - NOT article-container) */
+.container:not(.article-container) > .breadcrumbs,
+.container:not(.article-container) > nav.breadcrumbs {
   color: #94a3b8;
 }
-.container > .breadcrumbs a,
-.container > nav.breadcrumbs a {
+.container:not(.article-container) > .breadcrumbs a,
+.container:not(.article-container) > nav.breadcrumbs a {
   color: #cbd5e1;
 }
-.container > .breadcrumbs a:hover,
-.container > nav.breadcrumbs a:hover {
+.container:not(.article-container) > .breadcrumbs a:hover,
+.container:not(.article-container) > nav.breadcrumbs a:hover {
   color: #38bdf8;
 }
 
-.container > .article-header .article-title,
-.container > header.article-header .article-title {
+.container:not(.article-container) > .article-header .article-title,
+.container:not(.article-container) > header.article-header .article-title {
   color: #ffffff;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
 }
-.container > .article-header p,
-.container > header.article-header p {
+.container:not(.article-container) > .article-header p,
+.container:not(.article-container) > header.article-header p {
   color: #e2e8f0;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
 
+/* Inside white article-container card: STRICT high-contrast black/slate text & NO text-shadow */
 .article-container .article-title,
-.article-container h1,
+.article-container h1 {
+  color: #0f172a !important;
+  text-shadow: none !important;
+  font-weight: 800;
+}
+
 .article-container h2,
-.article-container h3 {
-  color: var(--color-text);
+.article-container h3,
+.article-container h4 {
+  color: #0f172a !important;
+  text-shadow: none !important;
 }
-.article-container .breadcrumbs {
-  color: var(--color-text-muted);
+
+.article-container .article-meta,
+.article-container .article-meta span {
+  color: #475569 !important;
+  text-shadow: none !important;
 }
-.article-container .breadcrumbs a {
-  color: var(--color-text-muted);
+
+.article-container .breadcrumbs,
+.article-container nav.breadcrumbs {
+  color: #64748b !important;
+  text-shadow: none !important;
+}
+
+.article-container .breadcrumbs a,
+.article-container nav.breadcrumbs a {
+  color: #475569 !important;
+  text-shadow: none !important;
+}
+
+.article-container .breadcrumbs a:hover,
+.article-container nav.breadcrumbs a:hover {
+  color: var(--color-primary) !important;
+}
+
+.article-container p,
+.article-container li,
+.article-container span,
+.article-container strong,
+.article-container td,
+.article-container th {
+  text-shadow: none !important;
 }
 
 /* Layout Split */
