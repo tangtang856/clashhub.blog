@@ -1792,11 +1792,12 @@ function buildTrustPages() {
         <h1 class="article-title">联系我们与商务反馈</h1>
       </header>
       <div class="content-body">
-        <p>如果您发现本站收录的机场存在价格变动、虚假宣传、严重跑路风险，或者您是机场运营方希望申请评测核验，欢迎通过以下方式与编辑部取得联系：</p>
-        <div class="airport-card" style="margin:1.5rem 0;">
-          <p><strong>官方电子邮箱：</strong> contact@clashhub.blog</p>
-          <p><strong>GitHub 仓库 Issues：</strong> <a href="https://github.com/tangtang856/clashhub.blog" target="_blank" rel="noopener">tangtang856/clashhub.blog</a></p>
-          <p><strong>工作时间：</strong> 周一至周五 09:00 - 18:00 (UTC+8)，收到邮件后我们通常会在 48 小时内完成复核回复。</p>
+        <p>如果您发现本站收录的机场存在价格变动、虚假宣传、严重跑路风险，或者您是机场运营方希望申请评测核验，欢迎通过以下官方通道与我们取得联系：</p>
+        <div class="airport-card" style="margin:1.5rem 0; padding:1.5rem;">
+          <p style="font-size:1.05rem; margin-bottom:0.75rem;"><strong>官方 Telegram 客服 / 商务对接：</strong> <a href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer nofollow" style="font-weight:700; color:var(--color-primary);">@xintangtang ↗</a> <span style="font-size:0.8rem; background:#e0f2fe; color:#0284c7; padding:2px 8px; border-radius:9999px; margin-left:6px;">即时响应</span></p>
+          <p style="font-size:1.05rem; margin-bottom:0.75rem;"><strong>官方电子邮箱：</strong> <a href="mailto:xintangtang888@gmail.com" style="font-weight:700; color:#ea4335;">xintangtang888@gmail.com</a> <span style="font-size:0.8rem; background:#fee2e2; color:#dc2626; padding:2px 8px; border-radius:9999px; margin-left:6px;">正式邮件</span></p>
+          <p style="font-size:0.95rem; margin-bottom:0.75rem;"><strong>GitHub 仓库 Issues：</strong> <a href="https://github.com/tangtang856/clashhub.blog" target="_blank" rel="noopener">tangtang856/clashhub.blog</a></p>
+          <p style="font-size:0.9rem; color:var(--color-text-secondary); margin-top:1rem; border-top:1px dashed var(--color-border); padding-top:0.75rem;"><strong>服务时间：</strong> 周一至周日 09:00 - 23:00 (UTC+8)，Telegram 通常在 1 小时内快速响应，邮件通常在 12 小时内完成复核回复。</p>
         </div>
       </div>
     </div>

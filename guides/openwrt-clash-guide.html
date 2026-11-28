@@ -67,6 +67,70 @@
       </div>
 
       <div class="header-right">
+        <!-- 联络我们专业按钮与弹出菜单 -->
+        <div class="header-contact-wrap" id="headerContactWrap">
+          <button type="button" class="nav-contact-btn" id="contactDropdownBtn" aria-expanded="false" aria-label="联系我们">
+            <svg class="contact-btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span>联络我们</span>
+            <svg class="contact-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <!-- 下拉卡片 -->
+          <div class="contact-dropdown-panel" id="contactDropdownPanel">
+            <div class="contact-panel-header">
+              <div class="contact-panel-title">联络我们 · 商务与技术咨询</div>
+              <div class="contact-panel-sub">Business Inquiry & Technical Support</div>
+            </div>
+
+            <div class="contact-channel-list">
+              <!-- Telegram 通道 -->
+              <div class="contact-channel-card">
+                <div class="channel-icon-box tg-bg">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.19-.08-.05-.19-.02-.27 0-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.01-1.38-.27-2.06-.49-.83-.27-1.49-.42-1.43-.88.03-.24.37-.49 1.02-.75 3.98-1.73 6.64-2.88 7.97-3.44 3.79-1.6 4.58-1.88 5.09-1.89.11 0 .37.03.54.17.14.12.18.28.2.45-.02.07-.02.13-.03.22z"/>
+                  </svg>
+                </div>
+                <div class="channel-main">
+                  <div class="channel-top">
+                    <span class="channel-label">Telegram 商务 / 客服</span>
+                    <span class="channel-tag tag-tg">即时响应</span>
+                  </div>
+                  <div class="channel-id">@xintangtang</div>
+                  <div class="channel-hint">即时咨询 · 商务入驻 · 独家优惠码索取</div>
+                </div>
+                <a href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer nofollow" class="channel-btn tg-action">直达 TG ↗</a>
+              </div>
+
+              <!-- Gmail 通道 -->
+              <div class="contact-channel-card">
+                <div class="channel-icon-box mail-bg">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </div>
+                <div class="channel-main">
+                  <div class="channel-top">
+                    <span class="channel-label">官方电子邮箱</span>
+                    <span class="channel-tag tag-mail">正式洽谈</span>
+                  </div>
+                  <div class="channel-id">xintangtang888@gmail.com</div>
+                  <div class="channel-hint">机场评测核验 · 稿件刊登 · 违规跑路举报</div>
+                </div>
+                <a href="mailto:xintangtang888@gmail.com" class="channel-btn mail-action">发邮件 ↗</a>
+              </div>
+            </div>
+
+            <div class="contact-panel-footer">
+              <span class="status-dot"></span> 专人轮值响应 · 周一至周日 09:00 - 23:00 (UTC+8)
+            </div>
+          </div>
+        </div>
+
         <a href="../recommend/stable.html" class="nav-cta">防断连专线</a>
         <button class="mobile-toggle" aria-expanded="false" aria-label="展开导航菜单">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -86,6 +150,7 @@
       <a href="../compare/index.html" class="mobile-nav-link">机场在线横向对比</a>
       <a href="../guides/index.html" class="mobile-nav-link">客户端配置教程大全 (30篇)</a>
       <a href="../blog/index.html" class="mobile-nav-link">技术干货与避坑指南 (100篇)</a>
+      <a href="../contact/index.html" class="mobile-nav-link" style="color:var(--color-primary); font-weight:700;">💬 联络我们 (Telegram / Gmail)</a>
       <a href="../glossary/iepl-line.html" class="mobile-nav-link">技术词汇百科</a>
       <a href="../about/index.html" class="mobile-nav-link">关于我们与评测标准</a>
     </div>

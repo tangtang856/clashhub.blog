@@ -71,6 +71,45 @@ document.addEventListener("DOMContentLoaded", function () {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
+
+  // 6. 联络我们下拉面板交互
+  var contactWrap = document.getElementById("headerContactWrap");
+  var contactBtn = document.getElementById("contactDropdownBtn");
+  var contactPanel = document.getElementById("contactDropdownPanel");
+
+  if (contactWrap && contactBtn) {
+    contactBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var isOpen = contactWrap.classList.contains("is-open");
+      if (isOpen) {
+        contactWrap.classList.remove("is-open");
+        contactBtn.setAttribute("aria-expanded", "false");
+      } else {
+        contactWrap.classList.add("is-open");
+        contactBtn.setAttribute("aria-expanded", "true");
+      }
+    });
+
+    if (contactPanel) {
+      contactPanel.addEventListener("click", function (e) {
+        e.stopPropagation();
+      });
+    }
+
+    document.addEventListener("click", function (e) {
+      if (contactWrap.classList.contains("is-open") && !contactWrap.contains(e.target)) {
+        contactWrap.classList.remove("is-open");
+        contactBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && contactWrap.classList.contains("is-open")) {
+        contactWrap.classList.remove("is-open");
+        contactBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
 });
 
 function initCompareTool() {
