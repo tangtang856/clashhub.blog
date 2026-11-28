@@ -32,22 +32,38 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // 3. 机场横向对比工具交互引擎
+  // 3. 优惠券一键点击复制
+  document.querySelectorAll("[data-copy-coupon]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var code = this.getAttribute("data-copy-coupon");
+      if (code && navigator.clipboard) {
+        navigator.clipboard.writeText(code).then(function () {
+          alert("优惠码已成功复制到剪贴板：" + code);
+        }).catch(function () {
+          prompt("请手动复制专属优惠码：", code);
+        });
+      } else if (code) {
+        prompt("请手动复制专属优惠码：", code);
+      }
+    });
+  });
+
+  // 4. 机场横向对比工具交互引擎
   initCompareTool();
 });
 
 function initCompareTool() {
   var compareRoot = document.getElementById("compare-app");
-  if (!compareRoot) return;
+  var selectContainer = document.getElementById("compare-selectors");
+  if (!selectContainer) return;
 
   // 读取挂载的数据
   var rawData = window.AIRPORT_DATA || [];
   if (!rawData.length) return;
 
-  var selectedSlugs = ["speedcat", "suying", "jifeng"]; // 默认对比前三家
+  var selectedSlugs = ["breezenet", "yinxingren", "feiv", "lingmao"]; // 默认对比代表性品牌
 
   function render() {
-    var selectContainer = document.getElementById("compare-selectors");
     var tableContainer = document.getElementById("compare-table-area");
 
     if (selectContainer) {
@@ -64,7 +80,7 @@ function initCompareTool() {
       if (selectedSlugs.length < 4) {
         html += '<div style="margin-top:1rem; display:flex; gap:0.5rem; align-items:center;">';
         html += '<select id="add-airport-select" class="btn btn-secondary" style="padding:0.4rem 0.8rem; font-size:0.9rem;">';
-        html += '<option value="">+ 添加对比机场...</option>';
+        html += '<option value="">+ 添加对比机场 (最多4家)...</option>';
         rawData.forEach(function (ap) {
           if (selectedSlugs.indexOf(ap.slug) === -1) {
             html += '<option value="' + ap.slug + '">' + ap.name + '</option>';
@@ -120,8 +136,15 @@ function initCompareTool() {
       });
       tbl += '</tr>';
 
-      // 线路类型
-      tbl += '<tr><td><strong>线路类型</strong></td>';
+      // 专属优惠券
+      tbl += '<tr><td><strong>专属优惠券</strong></td>';
+      items.forEach(function (item) {
+        tbl += '<td>' + (item.coupon ? '<span style="color:var(--color-danger); font-weight:700; background:var(--color-danger-bg); padding:2px 6px; border-radius:4px;">券: ' + item.coupon + '</span>' : '直购无券') + '</td>';
+      });
+      tbl += '</tr>';
+
+      // 线路架构
+      tbl += '<tr><td><strong>线路架构</strong></td>';
       items.forEach(function (item) {
         tbl += '<td>' + item.lineType + '</td>';
       });
@@ -149,7 +172,7 @@ function initCompareTool() {
       tbl += '</tr>';
 
       // 在线设备数
-      tbl += '<tr><td><strong>设备限制</strong></td>';
+      tbl += '<tr><td><strong>设备并发</strong></td>';
       items.forEach(function (item) {
         tbl += '<td>' + item.deviceLimit + '</td>';
       });
@@ -191,10 +214,13 @@ function initCompareTool() {
       });
       tbl += '</tr>';
 
-      // 操作
-      tbl += '<tr><td><strong>详细报告</strong></td>';
+      // 操作直达
+      tbl += '<tr><td><strong>官网直达与评测</strong></td>';
       items.forEach(function (item) {
-        tbl += '<td><a href="../review/' + item.slug + '.html" class="btn btn-secondary" style="padding:0.35rem 0.75rem; font-size:0.8rem;">查看评测</a></td>';
+        tbl += '<td><div style="display:flex; flex-direction:column; gap:0.4rem;">' +
+               '<a href="' + item.affiliateUrl + '" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary" style="padding:0.35rem 0.6rem; font-size:0.8rem;">直达官网 ↗</a>' +
+               '<a href="../review/' + item.slug + '.html" class="btn btn-secondary" style="padding:0.35rem 0.6rem; font-size:0.8rem;">查看评测</a>' +
+               '</div></td>';
       });
       tbl += '</tr>';
 
