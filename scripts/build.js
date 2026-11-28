@@ -807,7 +807,10 @@ function buildRankingPages() {
 //    airport/*.html & review/*.html (14x2 = 28 pages)
 // ==========================================
 function buildAirportAndReviewPages() {
-  airports.forEach(ap => {
+  airports.forEach((ap, idx) => {
+    const prevAirport = idx > 0 ? airports[idx - 1] : airports[airports.length - 1];
+    const nextAirport = idx < airports.length - 1 ? airports[idx + 1] : airports[0];
+
     // 4.1 独立档案页 airport/[slug].html
     const profileH1 = `${ap.name}如何？2026最新套餐价格/流量/节点线路与测速信息`;
     const profileContent = `
@@ -959,6 +962,18 @@ function buildAirportAndReviewPages() {
               </ul>
             </div>
           </div>
+
+          <!-- 上一家 / 下一家 机场档案翻页跳转 -->
+          <nav class="post-navigation-deck">
+            <a href="./${prevAirport.slug}.html" class="post-nav-card prev">
+              <span class="post-nav-sub">← 上一家档案</span>
+              <span class="post-nav-title">No.${(idx === 0 ? airports.length : idx)} - ${prevAirport.name}</span>
+            </a>
+            <a href="./${nextAirport.slug}.html" class="post-nav-card next">
+              <span class="post-nav-sub">下一家档案 →</span>
+              <span class="post-nav-title">No.${(idx === airports.length - 1 ? 1 : idx + 2)} - ${nextAirport.name}</span>
+            </a>
+          </nav>
 
           <div style="margin:2.5rem 0; display:flex; gap:1rem; flex-wrap:wrap;">
             <a href="${ap.affiliateUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary" style="font-size:1rem; font-weight:700;">
@@ -1187,6 +1202,18 @@ function buildAirportAndReviewPages() {
             <div style="margin-top:0.35rem;"><strong>17. 最后核验日期：</strong>${ap.lastVerified}（由 ClashHub 编辑部实测核验）</div>
           </div>
 
+          <!-- 上一家 / 下一家 机场测评翻页跳转 -->
+          <nav class="post-navigation-deck">
+            <a href="./${prevAirport.slug}.html" class="post-nav-card prev">
+              <span class="post-nav-sub">← 上一家评测</span>
+              <span class="post-nav-title">No.${(idx === 0 ? airports.length : idx)} - ${prevAirport.name}</span>
+            </a>
+            <a href="./${nextAirport.slug}.html" class="post-nav-card next">
+              <span class="post-nav-sub">下一家评测 →</span>
+              <span class="post-nav-title">No.${(idx === airports.length - 1 ? 1 : idx + 2)} - ${nextAirport.name}</span>
+            </a>
+          </nav>
+
           <div style="margin-top:2rem; text-align:center;">
             <a href="${ap.affiliateUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary" style="font-size:1.1rem; padding:0.75rem 2rem; font-weight:700;">
               立即前往 ${ap.name} 官网 ↗
@@ -1328,8 +1355,12 @@ function buildGuidePages() {
   registerPage('/guides/index.html', '2026-03-20', '0.9', 'weekly');
   outputFile('guides/index.html', portalHtml);
 
-  // 6.2 编译生成每一篇独立的指南详情页 (30篇)
-  guidesData.forEach(g => {
+  // 6.2 编译生成每一篇独立的指南详情页 (30篇 - 带上下篇翻页与深度内链)
+  guidesData.forEach((g, idx) => {
+    const prevGuide = idx > 0 ? guidesData[idx - 1] : guidesData[guidesData.length - 1];
+    const nextGuide = idx < guidesData.length - 1 ? guidesData[idx + 1] : guidesData[0];
+    const relatedGuides = guidesData.filter((item, i) => i !== idx).slice(idx % (guidesData.length - 3), (idx % (guidesData.length - 3)) + 3);
+
     const fullContent = `
       <div class="container article-container" style="padding-top:2rem;">
         <nav class="breadcrumbs">
@@ -1351,6 +1382,43 @@ function buildGuidePages() {
           <p class="quick-answer">${g.desc}</p>
           ${g.content}
 
+          <!-- 上一篇 / 下一篇 无缝翻页跳转 -->
+          <nav class="post-navigation-deck">
+            <a href="./${prevGuide.slug}.html" class="post-nav-card prev">
+              <span class="post-nav-sub">← 上一篇教程</span>
+              <span class="post-nav-title">${prevGuide.h1}</span>
+            </a>
+            <a href="./${nextGuide.slug}.html" class="post-nav-card next">
+              <span class="post-nav-sub">下一篇教程 →</span>
+              <span class="post-nav-title">${nextGuide.h1}</span>
+            </a>
+          </nav>
+
+          <!-- 推荐搭配高速专线机场卡条 -->
+          <div class="inline-airport-recom">
+            <div class="inline-airport-info">
+              <div class="inline-airport-title">⚡ 想要立刻体验超低延迟节点？</div>
+              <div class="inline-airport-desc">实测推荐首选全 IEPL 跨境专线【微风网络 Breezenet】，月付 ¥8 即享 200GB 高速流量，输入专属优惠码 <code>weifeng90</code> 享 9 折。</div>
+            </div>
+            <a href="https://edp01.breezenetaff.com/#/?code=h4GlIXwC" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary" style="padding:0.45rem 1rem; font-size:0.85rem; font-weight:700; white-space:nowrap;">直达官网选购 ↗</a>
+          </div>
+
+          <!-- 相关教程与拓展探索 -->
+          <div class="related-posts-section">
+            <div class="related-posts-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              推荐相关配置指南
+            </div>
+            <div class="related-posts-grid">
+              ${relatedGuides.map(rg => `
+                <a href="./${rg.slug}.html" class="related-post-card">
+                  <span class="related-post-tag">${rg.category === 'Special' ? '硬件/网络' : rg.category}</span>
+                  <span class="related-post-name">${rg.h1}</span>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+
           <h2>推荐搭配使用的稳定机场</h2>
           <p>好的客户端必须配合稳定高速的节点才能发挥威力。以下为本站实测兼容性最佳的品牌：</p>
           <ul>
@@ -1360,8 +1428,8 @@ function buildGuidePages() {
             <li><a href="../ranking/overall.html">查看完整全网14大机场天梯排行榜 →</a></li>
           </ul>
 
-          <div style="margin-top:2.5rem; text-align:center;">
-            <a href="./index.html" class="btn btn-secondary">← 返回全平台教程中心目录</a>
+          <div style="margin-top:2rem; text-align:center;">
+            <a href="./index.html" class="btn btn-secondary">← 返回全平台教程中心目录 (30篇)</a>
           </div>
         </div>
       </div>
@@ -1450,8 +1518,12 @@ function buildBlogPages() {
   registerPage('/blog/index.html', '2026-03-20', '0.9', 'weekly');
   outputFile('blog/index.html', portalHtml);
 
-  // 7.2 编译生成每一篇独立博文详情页 (100篇)
-  blogsData.forEach(b => {
+  // 7.2 编译生成每一篇独立博文详情页 (100篇 - 带上下篇翻页与深度内链)
+  blogsData.forEach((b, idx) => {
+    const prevBlog = idx > 0 ? blogsData[idx - 1] : blogsData[blogsData.length - 1];
+    const nextBlog = idx < blogsData.length - 1 ? blogsData[idx + 1] : blogsData[0];
+    const relatedBlogs = blogsData.filter((item, i) => i !== idx).slice(idx % (blogsData.length - 3), (idx % (blogsData.length - 3)) + 3);
+
     const fullContent = `
       <div class="container article-container" style="padding-top:2rem;">
         <nav class="breadcrumbs">
@@ -1474,7 +1546,47 @@ function buildBlogPages() {
           <p class="quick-answer">${b.desc}</p>
           ${b.content}
 
-          <div style="margin-top:2.5rem; text-align:center;">
+          <!-- 上一篇 / 下一篇 无缝翻页跳转 -->
+          <nav class="post-navigation-deck">
+            <a href="./${prevBlog.slug}.html" class="post-nav-card prev">
+              <span class="post-nav-sub">← 上一篇干货</span>
+              <span class="post-nav-title">${prevBlog.h1}</span>
+            </a>
+            <a href="./${nextBlog.slug}.html" class="post-nav-card next">
+              <span class="post-nav-sub">下一篇干货 →</span>
+              <span class="post-nav-title">${nextBlog.h1}</span>
+            </a>
+          </nav>
+
+          <!-- 推荐搭配高速专线机场卡条 -->
+          <div class="inline-airport-recom">
+            <div class="inline-airport-info">
+              <div class="inline-airport-title">💡 避坑选购：寻找稳定防断连的真专线机场？</div>
+              <div class="inline-airport-desc">实测推荐【微风网络 Breezenet】（全 IEPL 专线，香港 15ms 延迟，输入专属优惠码 <code>weifeng90</code> 享 9 折）与【飞V】（¥4.9起步，备用不限时）。</div>
+            </div>
+            <div style="display:flex; gap:0.5rem; align-items:center;">
+              <a href="../review/breezenet.html" class="btn btn-secondary" style="padding:0.45rem 0.85rem; font-size:0.85rem; white-space:nowrap;">微风评测</a>
+              <a href="../ranking/overall.html" class="btn btn-primary" style="padding:0.45rem 0.85rem; font-size:0.85rem; font-weight:700; white-space:nowrap;">14大天梯榜 ↗</a>
+            </div>
+          </div>
+
+          <!-- 相关文章与深度探索 -->
+          <div class="related-posts-section">
+            <div class="related-posts-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              相关延伸阅读
+            </div>
+            <div class="related-posts-grid">
+              ${relatedBlogs.map(rb => `
+                <a href="./${rb.slug}.html" class="related-post-card">
+                  <span class="related-post-tag">${rb.category}</span>
+                  <span class="related-post-name">${rb.h1}</span>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+
+          <div style="margin-top:2rem; text-align:center;">
             <a href="./index.html" class="btn btn-secondary">← 返回全部技术干货专栏目录 (100篇)</a>
           </div>
         </div>
@@ -1555,7 +1667,10 @@ function buildGlossaryPages() {
     }
   ];
 
-  terms.forEach(t => {
+  terms.forEach((t, idx) => {
+    const prevTerm = idx > 0 ? terms[idx - 1] : terms[terms.length - 1];
+    const nextTerm = idx < terms.length - 1 ? terms[idx + 1] : terms[0];
+
     const fullContent = `
       <div class="container article-container" style="padding-top:2rem;">
         <nav class="breadcrumbs">
@@ -1575,6 +1690,18 @@ function buildGlossaryPages() {
         <div class="content-body">
           <p class="quick-answer">${t.desc}</p>
           ${t.content}
+
+          <!-- 上一条 / 下一条 百科术语翻页跳转 -->
+          <nav class="post-navigation-deck">
+            <a href="./${prevTerm.slug}.html" class="post-nav-card prev">
+              <span class="post-nav-sub">← 上一条百科</span>
+              <span class="post-nav-title">${prevTerm.h1}</span>
+            </a>
+            <a href="./${nextTerm.slug}.html" class="post-nav-card next">
+              <span class="post-nav-sub">下一条百科 →</span>
+              <span class="post-nav-title">${nextTerm.h1}</span>
+            </a>
+          </nav>
 
           <div style="margin-top:2.5rem; padding:1.25rem; background:var(--color-surface-alt); border-radius:var(--radius-md);">
             <strong>想查找具备该特性的机场？</strong> 推荐查阅 <a href="../ranking/overall.html">全网14大机场天梯综合排行榜</a> 或查看 <a href="../compare/index.html">多机场在线对比工具</a>。

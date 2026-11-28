@@ -50,6 +50,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // 4. 机场横向对比工具交互引擎
   initCompareTool();
+
+  // 5. 悬浮回到顶部便捷控制条
+  var floatingBar = document.createElement("div");
+  floatingBar.className = "floating-bar";
+  floatingBar.innerHTML = '<button type="button" class="floating-btn" id="back-to-top" title="回到顶部">▲</button>';
+  document.body.appendChild(floatingBar);
+
+  window.addEventListener("scroll", function () {
+    if (window.scrollY > 400) {
+      floatingBar.classList.add("show");
+    } else {
+      floatingBar.classList.remove("show");
+    }
+  });
+
+  var topBtn = document.getElementById("back-to-top");
+  if (topBtn) {
+    topBtn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
 });
 
 function initCompareTool() {
